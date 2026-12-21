@@ -47,7 +47,8 @@ class LogPagerAdapter(
     override fun onBindViewHolder(holder: PageHolder, position: Int) {
 
         holder.rv.apply {
-            setHasFixedSize(true)
+            setHasFixedSize(false)
+            itemAnimator = null
             layoutManager = LinearLayoutManager(context)
         }
 

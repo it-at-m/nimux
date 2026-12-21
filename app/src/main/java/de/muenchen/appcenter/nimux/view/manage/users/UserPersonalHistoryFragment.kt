@@ -47,7 +47,8 @@ class UserPersonalHistoryFragment : Fragment() {
             .setQuery(query, UserLog::class.java).build()
         personalHistoryAdapter = PersonalHistoryAdapter(options)
         binding.recyclerView.apply {
-            setHasFixedSize(true)
+            setHasFixedSize(false)
+            itemAnimator = null
             layoutManager = LinearLayoutManager(requireContext())
             adapter = personalHistoryAdapter
             personalHistoryAdapter.startListening()

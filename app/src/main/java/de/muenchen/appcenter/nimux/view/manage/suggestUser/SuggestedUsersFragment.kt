@@ -54,7 +54,8 @@ class SuggestedUsersFragment : Fragment(), PersonalStatsAdapter.OnItemClickListe
             FirestoreRecyclerOptions.Builder<User>().setQuery(userQuery, User::class.java).build()
         userSuggestionsAdapter = PersonalStatsAdapter(options)
         binding.rv.apply {
-            setHasFixedSize(true)
+            setHasFixedSize(false)
+            itemAnimator = null
             layoutManager = LinearLayoutManager(requireContext())
             adapter = userSuggestionsAdapter
             userSuggestionsAdapter.setOnItemClickListener(this@SuggestedUsersFragment)
