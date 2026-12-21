@@ -39,11 +39,15 @@ class FaceProcessingAnalyzer @Inject constructor(
         detector.process(image)
             .addOnSuccessListener { faces ->
 
+                val rotatedWidth =
+                    if (rotation == 90 || rotation == 270) imageProxy.height else imageProxy.width
+                val rotatedHeight =
+                    if (rotation == 90 || rotation == 270) imageProxy.width else imageProxy.height
                 val validFaces = faces.filter {
                     FaceValidations.isValidFace(
                         it,
-                        imageProxy.width,
-                        imageProxy.height
+                        rotatedWidth,
+                        rotatedHeight
                     )
                 }
 

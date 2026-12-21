@@ -155,7 +155,7 @@ class AddUsersFaceFragment : Fragment() {
         val results = faceNet.recognizeImage(faceBitmap, true)
         if (results.isEmpty()) return
 
-        val rawEmbedding = results[0].extra[0]
+        val rawEmbedding = results[0].extra?.firstOrNull() ?: return
         val normalizedEmbedding = normalizeEmbedding(rawEmbedding)
         collectedEmbeddings.add(normalizedEmbedding)
 

@@ -4,7 +4,7 @@ import com.google.android.gms.tasks.Task
 import com.google.firebase.firestore.CollectionReference
 import com.google.firebase.firestore.DocumentReference
 import com.google.firebase.firestore.Query
-import dagger.internal.Provider
+import de.muenchen.appcenter.nimux.hilt.TenantReferenceProvider
 import de.muenchen.appcenter.nimux.util.LogInLogOutLog
 import de.muenchen.appcenter.nimux.util.collection_loginlogoutlogs
 import de.muenchen.appcenter.nimux.util.collection_passwordManage
@@ -12,7 +12,7 @@ import java.util.Date
 import javax.inject.Inject
 
 class OtherDataSource @Inject constructor(
-    private val tenantRefProvider: Provider<DocumentReference>
+    private val tenantRefProvider: TenantReferenceProvider
 ) {
 
     private val collectionLoginLogoutsRef: CollectionReference?

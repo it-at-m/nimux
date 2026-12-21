@@ -18,7 +18,7 @@ object FaceValidations {
         val height = bottom - top
 
         if (width <= 0 || height <= 0) {
-            Log.w("AddUsersFace", "Ungültige BoundingBox: $box")
+            Log.w("AddUsersFace", "Invalid bounding box: $box")
             return null
         }
 
@@ -31,23 +31,41 @@ object FaceValidations {
         imageWidth: Int,
         imageHeight: Int
     ): Boolean {
-
         val box = face.boundingBox
+        return isValidFaceGeometry(
+            left = box.left,
+            top = box.top,
+            right = box.right,
+            bottom = box.bottom,
+            imageWidth = imageWidth,
+            imageHeight = imageHeight,
+            hasLeftEye = face.getLandmark(FaceLandmark.LEFT_EYE) != null,
+            hasRightEye = face.getLandmark(FaceLandmark.RIGHT_EYE) != null
+        )
+    }
 
-        val width = box.width().toFloat()
-        val height = box.height().toFloat()
+    fun isValidFaceGeometry(
+        left: Int,
+        top: Int,
+        right: Int,
+        bottom: Int,
+        imageWidth: Int,
+        imageHeight: Int,
+        hasLeftEye: Boolean,
+        hasRightEye: Boolean
+    ): Boolean {
+        val width = (right - left).toFloat()
+        val height = (bottom - top).toFloat()
+        if (width <= 0f || height <= 0f) return false
+
         val aspectRatio = width / height
-
         if (aspectRatio < 0.7f || aspectRatio > 1.3f) return false
 
         if (width < imageWidth * 0.15f) return false
 
-        if (box.left < 0 || box.top < 0 ||
-            box.right > imageWidth || box.bottom > imageHeight
-        ) return false
+        if (left < 0 || top < 0 || right > imageWidth || bottom > imageHeight) return false
 
-        if (face.getLandmark(FaceLandmark.LEFT_EYE) == null) return false
-        if (face.getLandmark(FaceLandmark.RIGHT_EYE) == null) return false
+        if (!hasLeftEye || !hasRightEye) return false
 
         return true
     }

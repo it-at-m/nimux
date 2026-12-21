@@ -192,7 +192,7 @@
     <string name="donate_amount_chip_text">Donate amount / event</string>
     <string name="confirm_purchase_button_text">Checkout</string>
     <string name="total">Total:</string>
-    <string name="amount_item">%1s x %2s</string>
+    <string name="amount_item">%1$s x %2$s</string>
     <string name="multi_order_checkout_card_trans_name" translatable="false">card checkout</string>
     <string name="multi_order_checkout_user_name_trans_name" translatable="false">name checkout</string>
     <string name="other_options_button_layout_title">Other Options:</string>
@@ -297,7 +297,7 @@
     <string name="enter_valid_amount_error">Please enter a valid amount</string>
     <string name="mail_invalid">Mail not valid</string>
     <string name="entered_amount_wrong_toast">can\'t process entered amount</string>
-    <string name="current_fee_hint_string">Fee as of 01.07.2022: %.2f%% + %.2f€\nThe actual current fee from PayPal can be different.</string>
+    <string name="current_fee_hint_string">Fee as of 01.07.2022: %1$.2f%% + %2$.2f€\nThe actual current fee from PayPal can be different.</string>
     <string name="cant_establish_connection_toast">Can\'t establish connection</string>
     <string name="no_response_toast">No response from PayPal received</string>
     <string name="error_creating_token_toast">Error creating token</string>

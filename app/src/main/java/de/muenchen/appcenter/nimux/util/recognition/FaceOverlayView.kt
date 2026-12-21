@@ -3,14 +3,12 @@ package de.muenchen.appcenter.nimux.util.recognition
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.util.AttributeSet
 import android.view.View
 import com.google.mlkit.vision.face.Face
-import timber.log.Timber
 
 class FaceOverlayView(
     context: Context,
@@ -90,43 +88,25 @@ class FaceOverlayView(
         if (imageWidth == 0 || imageHeight == 0) return
 
         if (showFaceBounds) {
-        val viewWidth = width.toFloat()
-        val viewHeight = height.toFloat()
-
-        Timber.d("rotation:" + rotationDegrees.toString())
-        val rotatedWidth =
-            if (rotationDegrees == 90 || rotationDegrees == 270)
-                imageHeight else imageWidth
-
-        val rotatedHeight =
-            if (rotationDegrees == 90 || rotationDegrees == 270)
-                imageWidth else imageHeight
-
-        val scale = maxOf(
-            viewWidth / rotatedWidth.toFloat(),
-            viewHeight / rotatedHeight.toFloat()
-        )
-
-        val scaledWidth = rotatedWidth * scale
-        val scaledHeight = rotatedHeight * scale
-
-        val dx = (viewWidth - scaledWidth) / 2f
-        val dy = (viewHeight - scaledHeight) / 2f
-
-        val matrix = Matrix()
-
-        matrix.postScale(scale, scale)
-        matrix.postTranslate(dx, dy)
-
-        // Spiegelung
-        if (isFrontCamera) {
-            matrix.postScale(-1f, 1f, viewWidth / 2f, viewHeight / 2f)
+            val viewWidth = width.toFloat()
+            val viewHeight = height.toFloat()
+            for (face in faces) {
+                val box = face.boundingBox
+                val mapped = FaceOverlayGeometry.mapFaceBox(
+                    left = box.left.toFloat(),
+                    top = box.top.toFloat(),
+                    right = box.right.toFloat(),
+                    bottom = box.bottom.toFloat(),
+                    imageWidth = imageWidth,
+                    imageHeight = imageHeight,
+                    rotationDegrees = rotationDegrees,
+                    viewWidth = viewWidth,
+                    viewHeight = viewHeight,
+                    isFrontCamera = isFrontCamera,
+                )
+                val rect = RectF(mapped.left, mapped.top, mapped.right, mapped.bottom)
+                canvas.drawRect(rect, paint)
+            }
         }
-
-        for (face in faces) {
-            val rect = RectF(face.boundingBox)
-            matrix.mapRect(rect)
-            canvas.drawRect(rect, paint)
-        }}
     }
 }
