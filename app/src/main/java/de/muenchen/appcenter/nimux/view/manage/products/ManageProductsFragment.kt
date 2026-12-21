@@ -24,7 +24,6 @@ import com.firebase.ui.firestore.FirestoreRecyclerOptions
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.firestore.DocumentSnapshot
-import com.google.firebase.firestore.ktx.toObject
 import dagger.hilt.android.AndroidEntryPoint
 import de.muenchen.appcenter.nimux.R
 import de.muenchen.appcenter.nimux.databinding.FragmentManageProductsBinding
@@ -132,7 +131,7 @@ class ManageProductsFragment : Fragment(), ManageProductsAdapter.OnItemClickList
     }
 
     override fun onItemClick(documentSnapshot: DocumentSnapshot, position: Int) {
-        val currentProduct: Product = documentSnapshot.toObject()!!
+        val currentProduct: Product = documentSnapshot.toObject(Product::class.java)!!
         binding.productListRv.isVerticalScrollBarEnabled = false
         findNavController().navigate(
             ManageProductsFragmentDirections.actionManageProductsFragmentToProductItemFragment(

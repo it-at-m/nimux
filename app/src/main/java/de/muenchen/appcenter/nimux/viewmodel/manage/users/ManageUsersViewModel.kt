@@ -20,6 +20,10 @@ class ManageUsersViewModel @Inject constructor(
         _navToAddUser.value = true
     }
 
+    fun onNavToAddUserHandled() {
+        _navToAddUser.value = false
+    }
+
     fun deleteUserSuggestion(userId: String) {
         userSuggestionDataSource.deleteUserSuggestion(userId)
     }

@@ -22,7 +22,6 @@ import com.firebase.ui.firestore.FirestoreRecyclerOptions
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.firestore.DocumentSnapshot
-import com.google.firebase.firestore.ktx.toObject
 import dagger.hilt.android.AndroidEntryPoint
 import de.muenchen.appcenter.nimux.R
 import de.muenchen.appcenter.nimux.databinding.FragmentManageUsersBinding
@@ -86,7 +85,7 @@ class ManageUsersFragment : Fragment(), ManageUserAdapter.OnItemClickListener {
     }
 
     override fun onItemClick(documentSnapshot: DocumentSnapshot, position: Int) {
-        val currentUser: User = documentSnapshot.toObject()!!
+        val currentUser: User = documentSnapshot.toObject(User::class.java)!!
         binding.userListRv.isVerticalScrollBarEnabled = false
         val action =
             ManageUsersFragmentDirections.actionManageUsersFragmentToManageUserItem(currentUser)
@@ -141,7 +140,10 @@ class ManageUsersFragment : Fragment(), ManageUserAdapter.OnItemClickListener {
 
         viewModel.navToAddUser.observe(viewLifecycleOwner) { navToAddUser ->
             if (navToAddUser) {
-                findNavController().navigate(R.id.action_manageUsersFragment_to_addUserFragment)
+                viewModel.onNavToAddUserHandled()
+                if (findNavController().currentDestination?.id == R.id.manageUsersFragment) {
+                    findNavController().navigate(R.id.action_manageUsersFragment_to_addUserFragment)
+                }
             }
         }
 
