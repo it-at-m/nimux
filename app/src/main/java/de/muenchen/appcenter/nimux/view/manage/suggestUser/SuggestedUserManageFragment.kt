@@ -19,6 +19,7 @@ import de.muenchen.appcenter.nimux.viewmodel.manage.users.ManageUsersViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
+import de.muenchen.appcenter.nimux.util.popBackStackSafely
 @AndroidEntryPoint
 class SuggestedUserManageFragment : Fragment() {
 
@@ -56,7 +57,7 @@ class SuggestedUserManageFragment : Fragment() {
                     getString(R.string.yes),
                     DialogInterface.OnClickListener { _, _ ->
                         viewModel.deleteUserSuggestion(user.stringSortID)
-                        findNavController().popBackStack()
+                        popBackStackSafely()
                     })
                 .setNegativeButton(getString(R.string.no), null)
                 .show()
@@ -65,7 +66,7 @@ class SuggestedUserManageFragment : Fragment() {
             lifecycleScope.launch(Dispatchers.IO) {
                 if (viewModel.userSuggestionApproved(user)) {
                     lifecycleScope.launch(Dispatchers.Main) {
-                        findNavController().popBackStack()
+                        popBackStackSafely()
                         Toast.makeText(
                             requireContext(),
                             getString(R.string.user_suggestion_approved_toast),

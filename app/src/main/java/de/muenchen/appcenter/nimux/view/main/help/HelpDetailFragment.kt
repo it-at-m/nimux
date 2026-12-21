@@ -10,6 +10,7 @@ import com.google.android.material.transition.MaterialContainerTransform
 import de.muenchen.appcenter.nimux.R
 import de.muenchen.appcenter.nimux.databinding.FragmentHelpDetailBinding
 
+import de.muenchen.appcenter.nimux.util.popBackStackSafely
 class HelpDetailFragment : Fragment() {
 
     private var _binding: FragmentHelpDetailBinding? = null
@@ -40,10 +41,10 @@ class HelpDetailFragment : Fragment() {
         binding.helpTitleTv.text = helpItem.title.replace("\\n", "\n", true)
         binding.helpBodyTv.text = helpItem.body.replace("\\n", "\n", true)
 
-        binding.parentLayout.setOnClickListener { findNavController().popBackStack() }
-        binding.helpDetailCard.setOnClickListener { findNavController().popBackStack() }
-        binding.helpTitleTv.setOnClickListener { findNavController().popBackStack() }
-        binding.helpBodyTv.setOnClickListener { findNavController().popBackStack() }
+        binding.parentLayout.setOnClickListener { popBackStackSafely() }
+        binding.helpDetailCard.setOnClickListener { popBackStackSafely() }
+        binding.helpTitleTv.setOnClickListener { popBackStackSafely() }
+        binding.helpBodyTv.setOnClickListener { popBackStackSafely() }
     }
 
     override fun onDestroyView() {

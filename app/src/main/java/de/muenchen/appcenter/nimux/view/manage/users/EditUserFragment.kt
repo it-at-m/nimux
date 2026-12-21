@@ -28,6 +28,8 @@ import de.muenchen.appcenter.nimux.util.showNetworkHint
 import de.muenchen.appcenter.nimux.viewmodel.manage.users.EditUserViewModel
 import javax.inject.Inject
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
+import de.muenchen.appcenter.nimux.util.popBackStackSafely
 @AndroidEntryPoint
 class EditUserFragment : Fragment() {
 
@@ -109,7 +111,7 @@ class EditUserFragment : Fragment() {
                 val user = binding.viewModel!!.user
                 val action =
                     EditUserFragmentDirections.actionEditUserFragmentToAddUsersFaceFragment(user)
-                findNavController().navigate(action)
+                navigateSafely(action)
             }
             binding.faceReplacesPinSwitch.visibility = View.GONE
             binding.faceReplacesPinHintTv.visibility = View.GONE
@@ -127,7 +129,7 @@ class EditUserFragment : Fragment() {
             }
         }
         viewModel.canceled.observe(viewLifecycleOwner) {
-            if (it) findNavController().popBackStack()
+            if (it) popBackStackSafely()
         }
         viewModel.hideKeyboard.observe(viewLifecycleOwner) { hideKeyboard ->
             if (hideKeyboard) {
@@ -203,9 +205,9 @@ class EditUserFragment : Fragment() {
         viewModel.updated.observe(viewLifecycleOwner) {
             if (it) {
                 if (EditUserFragmentArgs.fromBundle(requireArguments()).comingFromOverview)
-                    findNavController().navigate(EditUserFragmentDirections.actionEditUserFragmentToNavOverview())
+                    navigateSafely(EditUserFragmentDirections.actionEditUserFragmentToNavOverview())
                 else
-                    findNavController().navigate(
+                    navigateSafely(
                         EditUserFragmentDirections.actionEditUserFragmentToManageUserItem(
                             viewModel.user
                         )
@@ -222,7 +224,7 @@ class EditUserFragment : Fragment() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.history_action -> {
-                findNavController().navigate(
+                navigateSafely(
                     EditUserFragmentDirections.actionEditUserFragmentToUserPersonalHistoryFragment(
                         viewModel.user
                     )

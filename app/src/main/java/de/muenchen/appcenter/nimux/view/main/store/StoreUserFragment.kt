@@ -18,6 +18,7 @@ import de.muenchen.appcenter.nimux.util.showEnterUserPin
 import de.muenchen.appcenter.nimux.view.main.home.UserAdapter
 import javax.inject.Inject
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
 @AndroidEntryPoint
 class StoreUserFragment : Fragment(), UserAdapter.UserItemClickListener {
 
@@ -72,7 +73,7 @@ class StoreUserFragment : Fragment(), UserAdapter.UserItemClickListener {
 
     override fun onItemClick(user: User, cardView: View) {
         showEnterUserPin(user, requireContext(), cardView) {
-            findNavController().navigate(
+            navigateSafely(
                 StoreUserFragmentDirections.actionStoreUserFragmentToEditUserCustomizationFragment(
                     user
                 )

@@ -8,6 +8,7 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import de.muenchen.appcenter.nimux.databinding.FragmentStoreBinding
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
 class StoreFragment : Fragment() {
 
     private var _binding: FragmentStoreBinding? = null
@@ -25,7 +26,7 @@ class StoreFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         animateViewsIn()
         binding.selectUserButton.setOnClickListener {
-            findNavController().navigate(StoreFragmentDirections.actionNavStoreToStoreUserFragment())
+            navigateSafely(StoreFragmentDirections.actionNavStoreToStoreUserFragment())
         }
     }
 

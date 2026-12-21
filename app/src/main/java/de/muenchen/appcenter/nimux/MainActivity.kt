@@ -31,8 +31,8 @@ import com.google.android.material.navigation.NavigationView
 import com.google.android.material.navigationrail.NavigationRailView
 import com.google.android.material.transition.platform.MaterialFadeThrough
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.ktx.firestore
-import com.google.firebase.ktx.Firebase
+import com.google.firebase.firestore.firestore
+import com.google.firebase.Firebase
 import dagger.hilt.android.AndroidEntryPoint
 import de.muenchen.appcenter.nimux.util.UserSessionManager
 import de.muenchen.appcenter.nimux.util.faceRecognitionPrefKey
@@ -46,6 +46,7 @@ import timber.log.Timber
 import javax.inject.Inject
 import kotlin.math.sqrt
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
@@ -149,10 +150,10 @@ class MainActivity : AppCompatActivity() {
             }
 
             R.id.menu_action_help -> {
-                navController.navigate(R.id.helpFragment)
+                navController.navigateSafely(R.id.helpFragment)
             }
 
-            R.id.menu_action_feedback -> navController.navigate(R.id.nav_feedback)
+            R.id.menu_action_feedback -> navController.navigateSafely(R.id.nav_feedback)
         }
         return super.onOptionsItemSelected(item)
     }
@@ -213,32 +214,32 @@ class MainActivity : AppCompatActivity() {
                         }
 
                         if (navController.currentDestination?.id != destination) {
-                            navController.navigate(destination, null, options)
+                            navController.navigateSafely(destination, null, options)
                         }
                     }
 
                     R.id.nav_overview -> {
-                        navController.navigate(R.id.nav_overview, null, options)
+                        navController.navigateSafely(R.id.nav_overview, null, options)
                     }
 
                     R.id.nav_statistics -> {
-                        navController.navigate(R.id.nav_statistics, null, options)
+                        navController.navigateSafely(R.id.nav_statistics, null, options)
                     }
 
                     R.id.nav_manage_stuff -> {
-                        navController.navigate(R.id.nav_manage_stuff, null, options)
+                        navController.navigateSafely(R.id.nav_manage_stuff, null, options)
                     }
 
                     R.id.nav_settings -> {
-                        navController.navigate(R.id.nav_settings)
+                        navController.navigateSafely(R.id.nav_settings)
                     }
 
                     R.id.nav_user_store -> {
-                        navController.navigate(R.id.nav_user_store, null, options)
+                        navController.navigateSafely(R.id.nav_user_store, null, options)
                     }
 
                     R.id.nav_suggest_users -> {
-                        navController.navigate(R.id.nav_suggest_users, null, options)
+                        navController.navigateSafely(R.id.nav_suggest_users, null, options)
                     }
                 }
                 true
@@ -399,7 +400,7 @@ class MainActivity : AppCompatActivity() {
         Timber.d("User ${currentUser?.uid} (${currentUser?.email}) tenant: $tenantId")
 
         if (!sessionManager.hasAdminRole() && !sessionManager.hasAccessRole()) {
-            navController.navigate(R.id.noAccessFragment)
+            navController.navigateSafely(R.id.noAccessFragment)
         }
     }
 

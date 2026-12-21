@@ -18,6 +18,8 @@ import de.muenchen.appcenter.nimux.util.showKeyboard
 import de.muenchen.appcenter.nimux.util.showNetworkHint
 import de.muenchen.appcenter.nimux.viewmodel.manage.users.ManageUserItemViewModel
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
+import de.muenchen.appcenter.nimux.util.popBackStackSafely
 @AndroidEntryPoint
 class ManageUserItem : Fragment() {
 
@@ -51,7 +53,7 @@ class ManageUserItem : Fragment() {
             R.id.edit_action -> {
                 hideKeyboard(requireActivity())
                 viewModel.resetChip()
-                findNavController().navigate(ManageUserItemDirections.actionManageUserItemToEditUserFragment(
+                navigateSafely(ManageUserItemDirections.actionManageUserItemToEditUserFragment(
                     viewModel.user, false))
             }
         }
@@ -109,7 +111,7 @@ class ManageUserItem : Fragment() {
 
         viewModel.canceled.observe(viewLifecycleOwner) { canceled ->
             if (canceled) {
-                findNavController().popBackStack()
+                popBackStackSafely()
                 hideKeyboard(requireActivity())
             }
         }
@@ -118,7 +120,7 @@ class ManageUserItem : Fragment() {
             if (saved) {
                 binding.customAmountEditTextLayout.error = null
                 hideKeyboard(requireActivity())
-                findNavController().popBackStack()
+                popBackStackSafely()
             }
         }
 
@@ -197,7 +199,7 @@ class ManageUserItem : Fragment() {
         viewModel.deleted.observe(viewLifecycleOwner) {
             if (it) {
                 hideKeyboard(requireActivity())
-                findNavController().navigate(ManageUserItemDirections.actionDeleteUser())
+                navigateSafely(ManageUserItemDirections.actionDeleteUser())
             }
         }
     }

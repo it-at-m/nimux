@@ -21,6 +21,8 @@ import de.muenchen.appcenter.nimux.util.showNetworkHint
 import de.muenchen.appcenter.nimux.viewmodel.manage.users.AddUserViewModel
 import kotlin.getValue
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
+import de.muenchen.appcenter.nimux.util.popBackStackSafely
 @AndroidEntryPoint
 class AddUserFragment : Fragment() {
 
@@ -49,14 +51,14 @@ class AddUserFragment : Fragment() {
         viewModel.userAdded.observe(viewLifecycleOwner) { userAdded ->
             if (userAdded) {
                 hideKeyboard(activity as Activity)
-                findNavController().navigate(AddUserFragmentDirections.actionAddUserFragmentToManageUsersFragment())
+                navigateSafely(AddUserFragmentDirections.actionAddUserFragmentToManageUsersFragment())
             }
         }
 
         viewModel.canceled.observe(viewLifecycleOwner) { canceled ->
             if (canceled) {
                 hideKeyboard(requireActivity())
-                findNavController().popBackStack()
+                popBackStackSafely()
             }
         }
 

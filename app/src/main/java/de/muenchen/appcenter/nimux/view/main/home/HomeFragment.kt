@@ -20,11 +20,8 @@ import androidx.transition.Fade
 import com.firebase.ui.firestore.FirestoreRecyclerAdapter
 import com.firebase.ui.firestore.FirestoreRecyclerOptions
 import com.google.android.material.transition.MaterialContainerTransform
-import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.Query
-import com.google.firebase.firestore.ktx.firestore
-import com.google.firebase.ktx.Firebase
 import dagger.hilt.android.AndroidEntryPoint
 import de.muenchen.appcenter.nimux.R
 import de.muenchen.appcenter.nimux.databinding.FragmentHomeBinding
@@ -39,6 +36,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlin.math.sqrt
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
 @AndroidEntryPoint
 class HomeFragment : Fragment(), UserAdapter.UserItemClickListener {
 
@@ -60,7 +58,6 @@ class HomeFragment : Fragment(), UserAdapter.UserItemClickListener {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
-        Firebase.firestore(FirebaseApp.initializeApp(requireContext())!!)
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -148,7 +145,7 @@ class HomeFragment : Fragment(), UserAdapter.UserItemClickListener {
         val action = HomeFragmentDirections.actionNavHomeToHomeProductFragment(user, false)
         // prevent click on two items at the same time which leads to navigation problem
         if (findNavController().currentDestination?.id == R.id.nav_home_manual) {
-            findNavController().navigate(action, extras)
+            navigateSafely(action, extras)
         }
     }
 

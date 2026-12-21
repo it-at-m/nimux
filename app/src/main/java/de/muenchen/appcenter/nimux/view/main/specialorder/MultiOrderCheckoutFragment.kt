@@ -26,6 +26,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
+import de.muenchen.appcenter.nimux.util.popBackStackSafely
 @AndroidEntryPoint
 class MultiOrderCheckoutFragment : Fragment() {
 
@@ -86,7 +88,7 @@ class MultiOrderCheckoutFragment : Fragment() {
             startTimer(6, 0)
         }
         binding.cancelButton.setOnClickListener {
-            findNavController().popBackStack()
+            popBackStackSafely()
         }
         binding.confirmButton.setOnClickListener {
             purchaseProducts()
@@ -155,11 +157,11 @@ class MultiOrderCheckoutFragment : Fragment() {
                     if (moveToAuto) {
                         val action =
                             MultiOrderCheckoutFragmentDirections.actionMultiOrderCheckoutFragmentToNavHomeAuto()
-                        findNavController().navigate(action)
+                        navigateSafely(action)
                     } else {
                         val action =
                             MultiOrderCheckoutFragmentDirections.actionMultiOrderCheckoutFragmentToNavHomeManual()
-                        findNavController().navigate(action)
+                        navigateSafely(action)
                     }
                 }
 

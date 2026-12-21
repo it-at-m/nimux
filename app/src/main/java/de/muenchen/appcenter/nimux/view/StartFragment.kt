@@ -8,6 +8,7 @@ import androidx.preference.PreferenceManager
 import de.muenchen.appcenter.nimux.R
 import de.muenchen.appcenter.nimux.util.faceRecognitionPrefKey
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
 /**
  * This fragment is used as entrypoint for the navigation if a user is logged in. Depending on the app-wide settings the user
  * is redirected to the face recognition fragment or directly to the user selection (home products).
@@ -31,9 +32,9 @@ class StartFragment : Fragment(R.layout.fragment_start) {
         val navController = findNavController()
 
         if (faceRecognitionEnabled) {
-            navController.navigate(R.id.action_start_to_auto)
+            navController.navigateSafely(R.id.action_start_to_auto)
         } else {
-            navController.navigate(R.id.action_start_to_manual)
+            navController.navigateSafely(R.id.action_start_to_manual)
         }
     }
 }

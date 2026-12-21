@@ -21,6 +21,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
+import de.muenchen.appcenter.nimux.util.popBackStackSafely
 @AndroidEntryPoint
 class EditUserCustomizationFragment : Fragment() {
 
@@ -61,7 +62,7 @@ class EditUserCustomizationFragment : Fragment() {
         binding.buttonSaveChanges.setOnClickListener {
             lifecycleScope.launch(Dispatchers.IO) {
                 if (mViewModel.saveChanges()) lifecycleScope.launch(Dispatchers.Main) {
-                    findNavController().popBackStack()
+                    popBackStackSafely()
                 }
                 else Toast.makeText(
                     requireContext(),
@@ -71,7 +72,7 @@ class EditUserCustomizationFragment : Fragment() {
             }
         }
         binding.buttonCancel.setOnClickListener {
-            findNavController().popBackStack()
+            popBackStackSafely()
         }
     }
 

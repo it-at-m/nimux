@@ -18,6 +18,8 @@ import de.muenchen.appcenter.nimux.util.showKeyboard
 import de.muenchen.appcenter.nimux.util.showNetworkHint
 import de.muenchen.appcenter.nimux.viewmodel.manage.products.ProductItemViewModel
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
+import de.muenchen.appcenter.nimux.util.popBackStackSafely
 @AndroidEntryPoint
 class ProductItemFragment : Fragment() {
 
@@ -33,7 +35,7 @@ class ProductItemFragment : Fragment() {
             R.id.edit_action -> {
                 hideKeyboard(requireActivity())
                 viewModel.resetChip()
-                findNavController().navigate(
+                navigateSafely(
                     ProductItemFragmentDirections.actionProductItemFragmentToEditProductFragment(
                         viewModel.product)
                 )
@@ -79,7 +81,7 @@ class ProductItemFragment : Fragment() {
         binding.lifecycleOwner = viewLifecycleOwner
 
         binding.manageProductCancelButton.setOnClickListener {
-            findNavController().popBackStack()
+            popBackStackSafely()
             hideKeyboard(requireActivity())
         }
         binding.productItemIcon.setImageResource(viewModel.productItemResource)
@@ -126,13 +128,13 @@ class ProductItemFragment : Fragment() {
         viewModel.deleted.observe(viewLifecycleOwner) {
             if (it) {
                 hideKeyboard(requireActivity())
-                findNavController().navigate(ProductItemFragmentDirections.actionDeleteProduct())
+                navigateSafely(ProductItemFragmentDirections.actionDeleteProduct())
             }
         }
         viewModel.stockAdded.observe(viewLifecycleOwner) {
             if (it) {
                 hideKeyboard(requireActivity())
-                findNavController().popBackStack()
+                popBackStackSafely()
             }
         }
         viewModel.networkHint.observe(viewLifecycleOwner) {

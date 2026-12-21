@@ -23,6 +23,7 @@ import de.muenchen.appcenter.nimux.databinding.HelpItemLayoutBinding
 import de.muenchen.appcenter.nimux.model.HelpItem
 import de.muenchen.appcenter.nimux.util.collection_help
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
 class HelpFragment : Fragment(), HelpAdapter.HelpItemClickListener {
 
     private var _binding: FragmentHelpBinding? = null
@@ -105,7 +106,7 @@ class HelpFragment : Fragment(), HelpAdapter.HelpItemClickListener {
             cardView.findViewById<TextView>(R.id.help_title_tv) to nameTransTitle
         )
         val dir = HelpFragmentDirections.actionHelpFragmentToHelpDetailFragment(helpItem)
-        findNavController().navigate(dir, extras)
+        navigateSafely(dir, extras)
     }
 }
 

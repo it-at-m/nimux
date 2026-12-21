@@ -22,6 +22,7 @@ import de.muenchen.appcenter.nimux.repositories.UsersRepository
 import de.muenchen.appcenter.nimux.util.showEnterUserPin
 import javax.inject.Inject
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
 @AndroidEntryPoint
 class PersonalStatsSelectFragment : Fragment(), PersonalStatsAdapter.OnItemClickListener {
 
@@ -79,13 +80,13 @@ class PersonalStatsSelectFragment : Fragment(), PersonalStatsAdapter.OnItemClick
         if (clickedUser != null)
             if (clickedUser.pin != null) {
                 showEnterUserPin(clickedUser, requireContext(), requireView()) {
-                    findNavController().navigate(
+                    navigateSafely(
                         PersonalStatsSelectFragmentDirections.actionPersonalStatsSelectFragmentToPersonalStatFragment(
                             clickedUser
                         )
                     )
                 }
-            } else findNavController().navigate(
+            } else navigateSafely(
                 PersonalStatsSelectFragmentDirections.actionPersonalStatsSelectFragmentToPersonalStatFragment(
                     clickedUser
                 )

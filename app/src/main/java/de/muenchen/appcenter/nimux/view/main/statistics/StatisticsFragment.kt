@@ -36,6 +36,7 @@ import java.util.Calendar
 import java.util.Locale
 import javax.inject.Inject
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
 @AndroidEntryPoint
 open class StatisticsFragment : Fragment() {
 
@@ -64,7 +65,7 @@ open class StatisticsFragment : Fragment() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.action_menu_show_personal_stats -> {
-                findNavController().navigate(StatisticsFragmentDirections.actionNavStatisticsToPersonalStatsSelectFragment())
+                navigateSafely(StatisticsFragmentDirections.actionNavStatisticsToPersonalStatsSelectFragment())
                 return true
             }
         }

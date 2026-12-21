@@ -25,6 +25,7 @@ import timber.log.Timber
 import javax.inject.Inject
 import kotlin.math.sqrt
 
+import de.muenchen.appcenter.nimux.util.popBackStackSafely
 /**
  * Fragment is used for adding user face data to the shared preferences. The data is necessary
  * for face recognition at startup (if enabled in the app-wide settings).
@@ -63,7 +64,7 @@ class AddUsersFaceFragment : Fragment() {
         _binding = FragmentAddUsersFaceBinding.inflate(inflater, container, false)
 
         binding.cancelButton.setOnClickListener {
-            findNavController().popBackStack()
+            popBackStackSafely()
         }
 
         return binding.root
@@ -177,7 +178,7 @@ class AddUsersFaceFragment : Fragment() {
             Toast.makeText(requireContext(), "Gesicht erfolgreich gespeichert", Toast.LENGTH_LONG)
                 .show()
 
-            findNavController().popBackStack()
+            popBackStackSafely()
         }
     }
 

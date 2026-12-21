@@ -35,6 +35,7 @@ import kotlinx.coroutines.withContext
 import timber.log.Timber
 import javax.inject.Inject
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
 @AndroidEntryPoint
 class FaceReconFragment : Fragment() {
 
@@ -100,7 +101,7 @@ class FaceReconFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         binding.overlay.showFaceBounds = false
         binding.buttonManualUserSelect.setOnClickListener {
-            findNavController().navigate(FaceReconFragmentDirections.actionNavHomeToNavHomeManual())
+            navigateSafely(FaceReconFragmentDirections.actionNavHomeToNavHomeManual())
         }
     }
 
@@ -314,7 +315,7 @@ class FaceReconFragment : Fragment() {
                                 user,
                                 true
                             )
-                        findNavController().navigate(action, extras)
+                        navigateSafely(action, extras)
                     }
                 }
             }

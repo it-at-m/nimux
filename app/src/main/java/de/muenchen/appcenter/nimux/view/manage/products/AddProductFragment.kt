@@ -35,6 +35,8 @@ import de.muenchen.appcenter.nimux.util.product_icon_water
 import de.muenchen.appcenter.nimux.util.showNetworkHint
 import de.muenchen.appcenter.nimux.viewmodel.manage.products.AddProductViewModel
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
+import de.muenchen.appcenter.nimux.util.popBackStackSafely
 @AndroidEntryPoint
 class AddProductFragment : Fragment() {
 
@@ -225,7 +227,7 @@ class AddProductFragment : Fragment() {
         }
         viewModel.addProductDone.observe(viewLifecycleOwner) {
             if (it) {
-                findNavController().popBackStack()
+                popBackStackSafely()
             }
         }
         viewModel.performHapticFeedback.observe(viewLifecycleOwner) {
@@ -313,7 +315,7 @@ class AddProductFragment : Fragment() {
         viewModel.productAdded.observe(viewLifecycleOwner) {
             if (it) {
                 hideKeyboard(requireActivity())
-                findNavController().navigate(AddProductFragmentDirections.actionAddProductFragmentToManageProductsFragment())
+                navigateSafely(AddProductFragmentDirections.actionAddProductFragmentToManageProductsFragment())
             }
         }
     }

@@ -21,6 +21,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
 @AndroidEntryPoint
 class SuggestedUsersFragment : Fragment(), PersonalStatsAdapter.OnItemClickListener {
 
@@ -68,7 +69,7 @@ class SuggestedUsersFragment : Fragment(), PersonalStatsAdapter.OnItemClickListe
                 SuggestedUsersFragmentDirections.actionSuggestedUsersFragmentToSuggestedUserManageFragment(
                     (userArg)
                 )
-            findNavController().navigate(action)
+            navigateSafely(action)
         } else Toast.makeText(requireContext(), "user argument can't be null", Toast.LENGTH_SHORT)
             .show()
     }

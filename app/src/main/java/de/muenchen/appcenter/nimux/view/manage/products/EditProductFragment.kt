@@ -31,6 +31,8 @@ import de.muenchen.appcenter.nimux.util.hideKeyboard
 import de.muenchen.appcenter.nimux.util.showNetworkHint
 import de.muenchen.appcenter.nimux.viewmodel.manage.products.EditProductViewModel
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
+import de.muenchen.appcenter.nimux.util.popBackStackSafely
 @AndroidEntryPoint
 class EditProductFragment : Fragment() {
 
@@ -118,12 +120,12 @@ class EditProductFragment : Fragment() {
 
         viewModel.canceled.observe(viewLifecycleOwner) {
             if (it) {
-                findNavController().popBackStack()
+                popBackStackSafely()
             }
         }
         viewModel.updated.observe(viewLifecycleOwner) {
             if (it) {
-                findNavController().navigate(EditProductFragmentDirections.actionEditProductFragmentToProductItemFragment(
+                navigateSafely(EditProductFragmentDirections.actionEditProductFragmentToProductItemFragment(
                     viewModel.product))
             }
         }

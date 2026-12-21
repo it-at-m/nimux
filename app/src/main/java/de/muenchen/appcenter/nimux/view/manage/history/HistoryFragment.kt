@@ -18,6 +18,7 @@ import de.muenchen.appcenter.nimux.viewmodel.PasswordViewModel
 import javax.inject.Inject
 import kotlin.getValue
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
 @AndroidEntryPoint
 class HistoryFragment : Fragment() {
 
@@ -32,7 +33,7 @@ class HistoryFragment : Fragment() {
 
         lifecycleScope.launchWhenStarted {
             if (sessionManager.hasAdminRole()) {
-                findNavController().navigate(HistoryFragmentDirections.actionNavHistoryToHistoryListFragment())
+                navigateSafely(HistoryFragmentDirections.actionNavHistoryToHistoryListFragment())
             }
         }
         binding = DataBindingUtil.inflate(inflater, R.layout.history_fragment, container, false)
@@ -51,7 +52,7 @@ class HistoryFragment : Fragment() {
                 }
                 1 -> {
                     hideKeyboard(requireActivity())
-                    findNavController().navigate(HistoryFragmentDirections.actionNavHistoryToHistoryListFragment())
+                    navigateSafely(HistoryFragmentDirections.actionNavHistoryToHistoryListFragment())
                     viewModel.pwWasCorrect()
                 }
                 2 -> {

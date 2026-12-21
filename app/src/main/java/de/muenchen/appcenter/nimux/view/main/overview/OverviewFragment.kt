@@ -25,6 +25,7 @@ import de.muenchen.appcenter.nimux.util.showEnterUserPin
 import javax.inject.Inject
 import kotlin.math.sqrt
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
 @AndroidEntryPoint
 class OverviewFragment : Fragment(), OverviewAdapter.OnItemClickListener {
 
@@ -98,7 +99,7 @@ class OverviewFragment : Fragment(), OverviewAdapter.OnItemClickListener {
             if (clickedUser != null)
                 if (clickedUser.pin != null) {
                     showEnterUserPin(clickedUser, requireContext(), requireView()) {
-                        findNavController().navigate(
+                        navigateSafely(
                             OverviewFragmentDirections.actionNavOverviewToEditUserFragment(
                                 clickedUser, true
                             )

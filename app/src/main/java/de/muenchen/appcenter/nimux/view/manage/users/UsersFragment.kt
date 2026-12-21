@@ -1,6 +1,5 @@
 package de.muenchen.appcenter.nimux.view.manage.users
 
-import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -10,8 +9,6 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import com.google.firebase.firestore.ktx.firestore
-import com.google.firebase.ktx.Firebase
 import dagger.hilt.android.AndroidEntryPoint
 import de.muenchen.appcenter.nimux.R
 import de.muenchen.appcenter.nimux.databinding.FragmentUsersBinding
@@ -21,16 +18,13 @@ import de.muenchen.appcenter.nimux.viewmodel.PasswordViewModel
 import javax.inject.Inject
 import kotlin.getValue
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
 @AndroidEntryPoint
 class UsersFragment : Fragment() {
     private val viewModel: PasswordViewModel by viewModels()
     private lateinit var binding: FragmentUsersBinding
     @Inject lateinit var sessionManager: UserSessionManager
 
-    override fun onAttach(context: Context) {
-        super.onAttach(context)
-        Firebase.firestore
-    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -39,7 +33,7 @@ class UsersFragment : Fragment() {
 
         lifecycleScope.launchWhenStarted {
             if (sessionManager.hasAdminRole()) {
-                findNavController().navigate(UsersFragmentDirections.actionNavUserToManageUsersFragment())
+                navigateSafely(UsersFragmentDirections.actionNavUserToManageUsersFragment())
             }
         }
 
@@ -60,7 +54,7 @@ class UsersFragment : Fragment() {
                 }
                 1 -> {
                     hideKeyboard(requireActivity())
-                    findNavController().navigate(UsersFragmentDirections.actionNavUserToManageUsersFragment())
+                    navigateSafely(UsersFragmentDirections.actionNavUserToManageUsersFragment())
                     viewModel.pwWasCorrect()
                 }
                 2 -> {

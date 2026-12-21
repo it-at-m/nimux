@@ -23,6 +23,8 @@ import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import javax.inject.Inject
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
+import de.muenchen.appcenter.nimux.util.popBackStackSafely
 /**
  * This functionality is currently not used.
  */
@@ -68,7 +70,7 @@ class DonationConfirmFragment : Fragment() {
         }
 
         binding.buttonConfirm.setOnClickListener { confirmDono() }
-        binding.buttonCancel.setOnClickListener { findNavController().popBackStack() }
+        binding.buttonCancel.setOnClickListener { popBackStackSafely() }
         binding.progressBar.visibility = View.VISIBLE
         startTimer(6, 1)
     }
@@ -89,11 +91,11 @@ class DonationConfirmFragment : Fragment() {
                 if (moveToAuto) {
                     val action =
                         DonationConfirmFragmentDirections.actionAusgebenConfirmFragmentToNavHomeAuto()
-                    findNavController().navigate(action)
+                    navigateSafely(action)
                 } else {
                     val action =
                         DonationConfirmFragmentDirections.actionAusgebenConfirmFragmentToNavHomeManual()
-                    findNavController().navigate(action)
+                    navigateSafely(action)
                 }
             }
         }

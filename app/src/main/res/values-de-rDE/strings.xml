@@ -170,7 +170,7 @@
     <string name="donate_amount_chip_text">Betrag spenden / Event</string>
     <string name="multi_order_fragment_title">Produkte auswählen</string>
     <string name="confirm_purchase_button_text">Checkout</string>
-    <string name="amount_item">%1s x %2s</string>
+    <string name="amount_item">%1$s x %2$s</string>
     <string name="total">Gesamt:</string>
     <string name="other_options_button_layout_title">Andere Optionen:</string>
     <string name="no_products_selected_toast">Wähle mindestens ein Produkt um fortzufahren</string>
@@ -263,7 +263,7 @@
     <string name="enter_valid_amount_error">Bitte einen gültigen Betrag eingeben</string>
     <string name="mail_invalid">Keine gültige E-Mail</string>
     <string name="entered_amount_wrong_toast">Eingetragener Betrag kann nicht verarbeitet werden</string>
-    <string name="current_fee_hint_string">Gebühr Stand 01.07.2022: %.2f%% + %.2f€\nDie tatsächliche Gebühr von PayPal kann abweichen.</string>
+    <string name="current_fee_hint_string">Gebühr Stand 01.07.2022: %1$.2f%% + %2$.2f€\nDie tatsächliche Gebühr von PayPal kann abweichen.</string>
     <string name="cant_establish_connection_toast">Verbindungsaufbau fehlgeschlagen</string>
     <string name="no_response_toast">Keine Antwort von PayPal erhalten</string>
     <string name="error_creating_token_toast">Fehler beim Erstellen des Tokens aufgetreten</string>

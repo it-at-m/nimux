@@ -18,6 +18,7 @@ import de.muenchen.appcenter.nimux.repositories.UsersRepository
 import de.muenchen.appcenter.nimux.util.LogInLogOutLog
 import java.util.Calendar
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
 class LogPagerAdapter(
     private val usersRepository: UsersRepository,
     private val productRepository: ProductsRepository,
@@ -70,7 +71,7 @@ class LogPagerAdapter(
                             HistoryListFragmentDirections.actionHistoryListFragmentToUserLogDetailFragment(
                                 documentSnapshot.toObject(UserLog::class.java)!!
                             )
-                        navController.navigate(dest)
+                        navController.navigateSafely(dest)
                     }
                 })
                 holder.rv.adapter = userLogAdapter
@@ -95,7 +96,7 @@ class LogPagerAdapter(
                             HistoryListFragmentDirections.actionHistoryListFragmentToProductLogDetailFragment(
                                 documentSnapshot.toObject(ProductLog::class.java)!!
                             )
-                        navController.navigate(dest)
+                        navController.navigateSafely(dest)
                     }
                 })
                 holder.rv.adapter = productsLogAdapter

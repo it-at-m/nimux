@@ -22,6 +22,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
+import de.muenchen.appcenter.nimux.util.popBackStackSafely
 @AndroidEntryPoint
 class HomeCheckoutFragment : Fragment() {
 
@@ -96,7 +98,7 @@ class HomeCheckoutFragment : Fragment() {
         }
 
         binding.homeCheckoutButtonCancel.setOnClickListener {
-            findNavController().popBackStack()
+            popBackStackSafely()
         }
         binding.homeCheckoutButtonClose.setOnClickListener {
             purchaseProduct()
@@ -147,9 +149,9 @@ class HomeCheckoutFragment : Fragment() {
                 override fun onAnimationEnd(p0: Animator) {
                     if (!PreferenceManager.getDefaultSharedPreferences(requireContext()).getBoolean(
                             faceRecognitionPrefKey, false)
-                    ) findNavController().navigate(HomeCheckoutFragmentDirections.actionHomeCheckoutFragmentToNavHomeManual())
+                    ) navigateSafely(HomeCheckoutFragmentDirections.actionHomeCheckoutFragmentToNavHomeManual())
                     else
-                        findNavController().navigate(HomeCheckoutFragmentDirections.actionHomeCheckoutFragmentToNavHomeAuto())
+                        navigateSafely(HomeCheckoutFragmentDirections.actionHomeCheckoutFragmentToNavHomeAuto())
                 }
                 override fun onAnimationCancel(p0: Animator) {}
                 override fun onAnimationRepeat(p0: Animator) {}
@@ -162,12 +164,12 @@ class HomeCheckoutFragment : Fragment() {
         if(fromFaceRecon){
             binding.buttonManualUserSelect.visibility = View.VISIBLE
             binding.buttonManualUserSelect.setOnClickListener {
-                findNavController().navigate(HomeCheckoutFragmentDirections.actionHomeCheckoutFragmentToNavHomeManual())
+                navigateSafely(HomeCheckoutFragmentDirections.actionHomeCheckoutFragmentToNavHomeManual())
             }
         }
         binding.buttonManualProductSelect.visibility = View.VISIBLE
         binding.buttonManualProductSelect.setOnClickListener {
-            findNavController().navigate(HomeCheckoutFragmentDirections.actionHomeCheckoutFragmentToHomeProductFragment(
+            navigateSafely(HomeCheckoutFragmentDirections.actionHomeCheckoutFragmentToHomeProductFragment(
                 binding.user!!, fromFaceRecon))
         }
     }

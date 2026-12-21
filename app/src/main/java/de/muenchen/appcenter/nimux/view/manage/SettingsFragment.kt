@@ -31,6 +31,7 @@ import de.muenchen.appcenter.nimux.util.systemColorPrefKey // <-- NEU
 import javax.inject.Inject
 import androidx.core.content.edit
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
 @AndroidEntryPoint
 class SettingsFragment : Fragment() {
 
@@ -85,7 +86,7 @@ class SettingsFragment : Fragment() {
         binding.settingsChangePw.setOnClickListener {
             lifecycleScope.launchWhenStarted {
                 if (userSessionManager.hasAdminRole()) {
-                    findNavController().navigate(SettingsFragmentDirections.actionNavSettingsToChangeMainPwFragment())
+                    navigateSafely(SettingsFragmentDirections.actionNavSettingsToChangeMainPwFragment())
                 } else {
                     Toast.makeText(
                         requireContext(),

@@ -15,6 +15,7 @@ import de.muenchen.appcenter.nimux.databinding.FragmentChangeMainPwBinding
 import de.muenchen.appcenter.nimux.repositories.OtherRepository
 import javax.inject.Inject
 
+import de.muenchen.appcenter.nimux.util.popBackStackSafely
 @AndroidEntryPoint
 class ChangeMainPwFragment : Fragment() {
 
@@ -80,7 +81,7 @@ class ChangeMainPwFragment : Fragment() {
                                                 Toast.makeText(requireContext(),
                                                     getString(R.string.pw_change_success_toast),
                                                     Toast.LENGTH_SHORT).show()
-                                                findNavController().popBackStack()
+                                                popBackStackSafely()
                                             } else {
                                                 MaterialAlertDialogBuilder(requireContext())
                                                     .setTitle(getString(R.string.pw_change_failed_title))

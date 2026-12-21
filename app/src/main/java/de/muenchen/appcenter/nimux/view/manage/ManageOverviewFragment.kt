@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import de.muenchen.appcenter.nimux.databinding.FragmentManageOverviewBinding
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
 class ManageOverviewFragment : Fragment() {
 
     private var _binding : FragmentManageOverviewBinding? = null
@@ -33,19 +34,19 @@ class ManageOverviewFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.manageOverviewSuggestedUserCard.setOnClickListener {
-            findNavController().navigate(ManageOverviewFragmentDirections.actionManageOverviewFragmentToSuggestedUsersFragment())
+            navigateSafely(ManageOverviewFragmentDirections.actionManageOverviewFragmentToSuggestedUsersFragment())
         }
 
         binding.manageOverviewUserCard.setOnClickListener {
-            findNavController().navigate(ManageOverviewFragmentDirections.actionManageOverviewFragmentToManageUsersFragment())
+            navigateSafely(ManageOverviewFragmentDirections.actionManageOverviewFragmentToManageUsersFragment())
         }
 
         binding.manageOverviewProductCard.setOnClickListener {
-            findNavController().navigate(ManageOverviewFragmentDirections.actionManageOverviewFragmentToManageProductsFragment())
+            navigateSafely(ManageOverviewFragmentDirections.actionManageOverviewFragmentToManageProductsFragment())
         }
 
         binding.manageOverviewHistoryCard.setOnClickListener {
-            findNavController().navigate(ManageOverviewFragmentDirections.actionManageOverviewFragmentToHistoryListFragment())
+            navigateSafely(ManageOverviewFragmentDirections.actionManageOverviewFragmentToHistoryListFragment())
         }
     }
 }

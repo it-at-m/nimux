@@ -62,6 +62,7 @@ import java.util.Calendar
 import javax.inject.Inject
 import kotlin.math.sqrt
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
 @AndroidEntryPoint
 class HomeProductFragment : Fragment() {
 
@@ -342,7 +343,7 @@ class HomeProductFragment : Fragment() {
                 binding.user!!,
                 HomeProductFragmentArgs.fromBundle(requireArguments()).fromFaceRecon
             )
-        findNavController().navigate(action, extras)
+        navigateSafely(action, extras)
     }
 
     private fun setUpDonoChipListener() {
@@ -563,7 +564,7 @@ class HomeProductFragment : Fragment() {
                     binding.user!!,
                     HomeProductFragmentArgs.fromBundle(requireArguments()).fromFaceRecon
                 )
-            findNavController().navigate(action, extras)
+            navigateSafely(action, extras)
         }
     }
 
@@ -638,7 +639,7 @@ class HomeProductFragment : Fragment() {
                 product, fromFace, false
             )
 
-        findNavController().navigate(action, extras)
+        navigateSafely(action, extras)
 
     }
 

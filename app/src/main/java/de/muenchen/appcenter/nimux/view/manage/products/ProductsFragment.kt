@@ -19,6 +19,7 @@ import de.muenchen.appcenter.nimux.viewmodel.PasswordViewModel
 import javax.inject.Inject
 import kotlin.getValue
 
+import de.muenchen.appcenter.nimux.util.navigateSafely
 @AndroidEntryPoint
 class ProductsFragment : Fragment() {
 
@@ -33,7 +34,7 @@ class ProductsFragment : Fragment() {
 
         lifecycleScope.launchWhenStarted {
             if (sessionManager.hasAdminRole()) {
-                findNavController().navigate(ProductsFragmentDirections.actionNavProductsToManageProductsFragment())
+                navigateSafely(ProductsFragmentDirections.actionNavProductsToManageProductsFragment())
             }
         }
 
@@ -54,7 +55,7 @@ class ProductsFragment : Fragment() {
                 }
                 1 -> {
                     hideKeyboard(activity as Activity)
-                    findNavController().navigate(ProductsFragmentDirections.actionNavProductsToManageProductsFragment())
+                    navigateSafely(ProductsFragmentDirections.actionNavProductsToManageProductsFragment())
                     viewModel.pwWasCorrect()
                 }
                 2 -> {
