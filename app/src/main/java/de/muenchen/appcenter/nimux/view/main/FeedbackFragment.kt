@@ -7,8 +7,8 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import com.google.firebase.firestore.ktx.firestore
-import com.google.firebase.ktx.Firebase
+import com.google.firebase.Firebase
+import com.google.firebase.firestore.firestore
 import de.muenchen.appcenter.nimux.R
 import de.muenchen.appcenter.nimux.databinding.FragmentFeedbackBinding
 import de.muenchen.appcenter.nimux.util.FeedbackDoc
@@ -40,24 +40,28 @@ class FeedbackFragment : Fragment() {
                 else -> "none"
             }
 
-            if (title != "" && description != "") {
-                val db = Firebase.firestore
-                db.collection("feedback").add(FeedbackDoc(title, description, name, occurrence))
-                    .addOnSuccessListener {
-                        Toast.makeText(requireContext(),
-                            getString(R.string.feedback_success_toast_message),
-                            Toast.LENGTH_LONG).show()
-                        findNavController().popBackStack()
-                    }.addOnFailureListener {
-                        Toast.makeText(requireContext(),
-                            getString(R.string.feedback_error_occurred_toast_message) + "\n" + it.localizedMessage,
-                            Toast.LENGTH_LONG).show()
-                    }
-            } else {
-                Toast.makeText(requireContext(),
-                    getString(R.string.feedback_error_toast_message),
-                    Toast.LENGTH_LONG).show()
+            binding.feedbackTitleLayout.error =
+                if (title.isBlank()) getString(R.string.field_cant_be_empty) else null
+            binding.feedbackDescriptionLayout.error =
+                if (description.isBlank()) getString(R.string.field_cant_be_empty) else null
+            if (title.isBlank() || description.isBlank()) {
+                return@setOnClickListener
             }
+            binding.sendFeedbackButton.isEnabled = false
+            val db = Firebase.firestore
+            db.collection("feedback").add(FeedbackDoc(title, description, name, occurrence))
+                .addOnSuccessListener {
+                    Toast.makeText(requireContext(),
+                        getString(R.string.feedback_success_toast_message),
+                        Toast.LENGTH_LONG).show()
+                    findNavController().popBackStack()
+                }.addOnFailureListener {
+                    if (_binding != null) binding.sendFeedbackButton.isEnabled = true
+                    if (!isAdded) return@addOnFailureListener
+                    Toast.makeText(requireContext(),
+                        getString(R.string.feedback_error_occurred_toast_message) + "\n" + it.localizedMessage,
+                        Toast.LENGTH_LONG).show()
+                }
         }
     }
 

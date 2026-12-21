@@ -14,7 +14,9 @@
             android:id="@+id/product_list_rv"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:clipToPadding="false"
             android:fadeScrollbars="true"
+            android:paddingBottom="96dp"
             android:scrollbars="vertical"
             tools:listitem="@layout/list_manage_product_view"/>
 
