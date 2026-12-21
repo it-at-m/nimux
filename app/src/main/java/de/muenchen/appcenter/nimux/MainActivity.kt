@@ -12,6 +12,7 @@ import android.view.WindowInsets
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.WindowCompat
 import androidx.core.view.get
 import androidx.core.view.updateLayoutParams
@@ -31,8 +32,8 @@ import com.google.android.material.navigation.NavigationView
 import com.google.android.material.navigationrail.NavigationRailView
 import com.google.android.material.transition.platform.MaterialFadeThrough
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.ktx.firestore
-import com.google.firebase.ktx.Firebase
+import com.google.firebase.firestore.firestore
+import com.google.firebase.Firebase
 import dagger.hilt.android.AndroidEntryPoint
 import de.muenchen.appcenter.nimux.util.UserSessionManager
 import de.muenchen.appcenter.nimux.util.faceRecognitionPrefKey
@@ -105,6 +106,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        setAuthenticatedShellVisible(false)
         val currentUser = auth.currentUser
         val tenantId = sessionManager.getTenantId()
         updateUIState(currentUser != null && tenantId != null)
@@ -136,6 +138,7 @@ class MainActivity : AppCompatActivity() {
 
         menu.findItem(R.id.menu_action_help)?.isVisible = isLoggedIn
         menu.findItem(R.id.menu_action_feedback)?.isVisible = isLoggedIn
+        menu.findItem(R.id.menu_action_lock)?.isVisible = isLoggedIn
 
         return super.onPrepareOptionsMenu(menu)
     }
@@ -159,6 +162,7 @@ class MainActivity : AppCompatActivity() {
 
     @SuppressLint("CutPasteId")
     private fun buildUI() {
+        setAuthenticatedShellVisible(true)
         val metrics = resources.displayMetrics
         val yInches = metrics.heightPixels / metrics.ydpi
         val xInches = metrics.widthPixels / metrics.xdpi
@@ -272,7 +276,12 @@ class MainActivity : AppCompatActivity() {
                 supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
             navController = navHostFragment.navController
             val navGraph = navController.navInflater.inflate(R.navigation.mobile_navigation)
-            navGraph.setStartDestination(R.id.suggUserPasswordFragment)
+            // Admins start directly on Suggested Users so the password prompt is not recreated
+            // while navigating back through Feedback/Settings.
+            navGraph.setStartDestination(
+                if (sessionManager.hasAdminRole()) R.id.suggestedUsersFragment
+                else R.id.suggUserPasswordFragment
+            )
             navController.graph = navGraph
 
             appBarConfiguration = AppBarConfiguration(
@@ -287,6 +296,8 @@ class MainActivity : AppCompatActivity() {
                     R.id.manageProductsFragment,
                     R.id.nav_history,
                     R.id.historyListFragment,
+                    R.id.nav_feedback,
+                    R.id.nav_settings,
                     R.id.nav_user_store
                 ), drawerLayout
             )
@@ -320,9 +331,28 @@ class MainActivity : AppCompatActivity() {
      * If the user is not logged in, set a new navgraph and navigate to the SignInFragment.
      */
     private fun buildLogIn() {
+        setAuthenticatedShellVisible(false)
         val navGraph = navController.navInflater.inflate(R.navigation.signin_navigation)
         navController.graph = navGraph
         setupActionBarWithNavController(navController)
+    }
+
+    private fun setAuthenticatedShellVisible(visible: Boolean) {
+        val navView = findViewById<View?>(R.id.nav_view) ?: return
+        navView.visibility = if (visible) View.VISIBLE else View.GONE
+        val contentCard = findViewById<View?>(R.id.act_main_bg_card)
+        if (contentCard != null && contentCard.layoutParams is ConstraintLayout.LayoutParams) {
+            val params = contentCard.layoutParams as ConstraintLayout.LayoutParams
+            if (visible) {
+                params.startToEnd = R.id.nav_view
+                params.startToStart = ConstraintLayout.LayoutParams.UNSET
+            } else {
+                params.startToStart = ConstraintLayout.LayoutParams.PARENT_ID
+                params.startToEnd = ConstraintLayout.LayoutParams.UNSET
+            }
+            contentCard.layoutParams = params
+        }
+        invalidateOptionsMenu()
     }
 
     override fun onUserInteraction() {
@@ -441,42 +471,34 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun markCorrectNavDrawerItems(destId: Int, navView: NavigationView) {
-        val overviewNum = 0
-        val statisticNum = 1
-        val suggestionNum = 2
-        val manageUserNum = 3
-        val manageProdNum = 4
-        val historyNum = 5
-        val storeNum = 6
-        val settingsNum = 7
+        val menuId = when (destId) {
+            R.id.suggUserPasswordFragment,
+            R.id.suggestedUsersFragment,
+            R.id.suggestedUserManageFragment -> R.id.suggUserPasswordFragment
 
-        when (destId) {
+            R.id.nav_overview -> R.id.nav_overview
+            R.id.nav_statistics -> R.id.nav_statistics
 
-            R.id.suggUserPasswordFragment -> navView.menu[suggestionNum].isChecked = true
-            R.id.suggestedUsersFragment -> navView.menu[suggestionNum].isChecked = true
-            R.id.suggestedUserManageFragment -> navView.menu[suggestionNum].isChecked = true
+            R.id.nav_user,
+            R.id.manageUsersFragment,
+            R.id.manageUserItem,
+            R.id.addUserFragment -> R.id.nav_user
 
-            R.id.nav_overview -> navView.menu[overviewNum].isChecked = true
+            R.id.nav_products,
+            R.id.manageProductsFragment,
+            R.id.productItemFragment,
+            R.id.editProductFragment,
+            R.id.addProductFragment -> R.id.nav_products
 
-            R.id.nav_statistics -> navView.menu[statisticNum].isChecked = true
+            R.id.nav_history,
+            R.id.historyListFragment -> R.id.nav_history
 
-            R.id.nav_user -> navView.menu[manageUserNum].isChecked = true
-            R.id.manageUsersFragment -> navView.menu[manageUserNum].isChecked = true
-            R.id.manageUserItem -> navView.menu[manageUserNum].isChecked = true
-            R.id.addUserFragment -> navView.menu[manageUserNum].isChecked = true
-
-            R.id.nav_products -> navView.menu[manageProdNum].isChecked = true
-            R.id.manageProductsFragment -> navView.menu[manageProdNum].isChecked = true
-            R.id.productItemFragment -> navView.menu[manageProdNum].isChecked = true
-            R.id.editProductFragment -> navView.menu[manageProdNum].isChecked = true
-            R.id.addProductFragment -> navView.menu[manageProdNum].isChecked = true
-
-            R.id.nav_history -> navView.menu[historyNum].isChecked = true
-            R.id.historyListFragment -> navView.menu[historyNum].isChecked = true
-
-            R.id.nav_user_store -> navView.menu[storeNum].isChecked = true
-
-            R.id.nav_settings -> navView.menu[settingsNum].isChecked = true
+            R.id.nav_feedback -> R.id.nav_feedback
+            R.id.nav_settings -> R.id.nav_settings
+            else -> null
+        }
+        if (menuId != null) {
+            navView.setCheckedItem(menuId)
         }
     }
 

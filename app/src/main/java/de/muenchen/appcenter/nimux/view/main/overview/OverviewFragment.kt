@@ -23,7 +23,6 @@ import de.muenchen.appcenter.nimux.model.User
 import de.muenchen.appcenter.nimux.repositories.UsersRepository
 import de.muenchen.appcenter.nimux.util.showEnterUserPin
 import javax.inject.Inject
-import kotlin.math.sqrt
 
 @AndroidEntryPoint
 class OverviewFragment : Fragment(), OverviewAdapter.OnItemClickListener {
@@ -87,30 +86,21 @@ class OverviewFragment : Fragment(), OverviewAdapter.OnItemClickListener {
     }
 
     override fun onItemClick(documentSnapshot: DocumentSnapshot, position: Int) {
-
-        val metrics = resources.displayMetrics
-
-        val yInches = metrics.heightPixels / metrics.ydpi
-        val xInches = metrics.widthPixels / metrics.xdpi
-        val diagonalInches = sqrt((xInches * xInches + yInches * yInches).toDouble())
-        if (diagonalInches >= 7) {
-            val clickedUser = documentSnapshot.toObject(User::class.java)
-            if (clickedUser != null)
-                if (clickedUser.pin != null) {
-                    showEnterUserPin(clickedUser, requireContext(), requireView()) {
-                        findNavController().navigate(
-                            OverviewFragmentDirections.actionNavOverviewToEditUserFragment(
-                                clickedUser, true
-                            )
-                        )
-                    }
-                } else {
-                    Toast.makeText(
-                        requireContext(),
-                        getString(R.string.no_pin_set_overview_toast),
-                        Toast.LENGTH_LONG
-                    ).show()
-                }
+        val clickedUser = documentSnapshot.toObject(User::class.java) ?: return
+        if (clickedUser.pin != null) {
+            showEnterUserPin(clickedUser, requireContext(), requireView()) {
+                findNavController().navigate(
+                    OverviewFragmentDirections.actionNavOverviewToEditUserFragment(
+                        clickedUser, true
+                    )
+                )
+            }
+        } else {
+            Toast.makeText(
+                requireContext(),
+                getString(R.string.no_pin_set_overview_toast),
+                Toast.LENGTH_LONG
+            ).show()
         }
     }
 

@@ -30,11 +30,6 @@ class SuggUserPasswordFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
-        lifecycleScope.launchWhenStarted {
-            if (sessionManager.hasAdminRole()) {
-                findNavController().navigate(action)
-            }
-        }
         _binding = FragmentSuggUserPasswordBinding.inflate(inflater,container,false)
         return binding.root
     }
@@ -46,6 +41,13 @@ class SuggUserPasswordFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        if (sessionManager.hasAdminRole()) {
+            if (findNavController().currentDestination?.id == R.id.suggUserPasswordFragment) {
+                findNavController().navigate(action)
+            }
+            return
+        }
+
         binding.viewModel = viewModel
 
         viewModel.pwCorrect.observe(viewLifecycleOwner) {
@@ -55,7 +57,9 @@ class SuggUserPasswordFragment : Fragment() {
                 }
                 1 -> {
                     hideKeyboard(requireActivity())
-                    findNavController().navigate(action)
+                    if (findNavController().currentDestination?.id == R.id.suggUserPasswordFragment) {
+                        findNavController().navigate(action)
+                    }
                     viewModel.pwWasCorrect()
                 }
                 2 -> {

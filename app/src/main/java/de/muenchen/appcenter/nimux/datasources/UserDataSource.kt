@@ -11,8 +11,7 @@ import com.google.firebase.firestore.DocumentReference
 import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.QuerySnapshot
 import com.google.firebase.firestore.Source
-import com.google.firebase.firestore.ktx.toObject
-import dagger.internal.Provider
+import de.muenchen.appcenter.nimux.hilt.TenantReferenceProvider
 import de.muenchen.appcenter.nimux.model.DonateItem
 import de.muenchen.appcenter.nimux.model.MultiOrderProductListWithProduct
 import de.muenchen.appcenter.nimux.model.NameColors
@@ -44,7 +43,7 @@ import java.util.Locale
 import javax.inject.Inject
 
 class UserDataSource @Inject constructor(
-    private val tenantRefProvider: Provider<DocumentReference>
+    private val tenantRefProvider: TenantReferenceProvider
 ) {
 
     private val userRef
@@ -97,7 +96,7 @@ class UserDataSource @Inject constructor(
         var user: User? = null
         userRef.document(userID).get().addOnCompleteListener {
             if (it.isSuccessful && it.result != null) {
-                user = it.result.toObject<User>()
+                user = it.result.toObject(User::class.java)
                 res.complete(user)
             } else {
                 res.complete(user)

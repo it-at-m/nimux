@@ -8,8 +8,7 @@ import com.google.firebase.firestore.CollectionReference
 import com.google.firebase.firestore.DocumentReference
 import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.Source
-import com.google.firebase.firestore.ktx.toObject
-import dagger.internal.Provider
+import de.muenchen.appcenter.nimux.hilt.TenantReferenceProvider
 import de.muenchen.appcenter.nimux.model.Product
 import de.muenchen.appcenter.nimux.model.TotalStatsDoc
 import de.muenchen.appcenter.nimux.model.User
@@ -34,7 +33,7 @@ import java.util.Date
 import javax.inject.Inject
 
 class ProductDataSource @Inject constructor(
-    private val tenantRefProvider: Provider<DocumentReference>
+    private val tenantRefProvider: TenantReferenceProvider
 ) {
 
     private val collectionProductRef: CollectionReference?
@@ -99,7 +98,7 @@ class ProductDataSource @Inject constructor(
         var product = Product()
         requireCollectionProductRef().document(id).get().addOnCompleteListener {
             if (it.isSuccessful && it.result != null) {
-                product = it.result?.toObject<Product>()!!
+                product = it.result?.toObject(Product::class.java)!!
             }
         }.await()
         delay(20)
