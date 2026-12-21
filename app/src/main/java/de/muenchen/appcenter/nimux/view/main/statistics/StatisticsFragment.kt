@@ -14,7 +14,9 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.github.mikephil.charting.animation.Easing
 import com.github.mikephil.charting.charts.BarChart
+import com.github.mikephil.charting.charts.HorizontalBarChart
 import com.github.mikephil.charting.charts.PieChart
+import com.github.mikephil.charting.components.Legend
 import com.github.mikephil.charting.components.XAxis
 import com.github.mikephil.charting.data.BarData
 import com.github.mikephil.charting.data.BarDataSet
@@ -129,7 +131,7 @@ open class StatisticsFragment : Fragment() {
         }
         val cal = Calendar.getInstance()
         val xLabels = ArrayList<String>()
-        val monthFormat = SimpleDateFormat("MMMM", Locale.GERMANY)
+        val monthFormat = SimpleDateFormat("MMMM", Locale.getDefault())
 
         val barEntries = ArrayList<BarEntry>()
 
@@ -149,7 +151,7 @@ open class StatisticsFragment : Fragment() {
         binding.lastMonthsChart.xAxis.textSize = 16f
         val dataSet = BarDataSet(barEntries, "")
         dataSet.color = requireContext().getColor(R.color.chart_pastel_mauve)
-        dataSet.valueTextSize = 16f
+        dataSet.valueTextSize = if (resources.configuration.screenWidthDp < 600) 10f else 16f
         val data = BarData(dataSet)
         data.setValueFormatter(object : ValueFormatter() {
             override fun getFormattedValue(value: Float): String? {
@@ -203,7 +205,7 @@ open class StatisticsFragment : Fragment() {
         }
         val dataSet = BarDataSet(barEntry, "")
         dataSet.color = ContextCompat.getColor(requireContext(), R.color.chart_pastel_blue)
-        dataSet.valueTextSize = 16f
+        dataSet.valueTextSize = if (resources.configuration.screenWidthDp < 600) 10f else 16f
         val data = BarData(dataSet)
         data.setValueFormatter(object : ValueFormatter() {
             override fun getFormattedValue(value: Float): String? {
@@ -222,18 +224,26 @@ open class StatisticsFragment : Fragment() {
             totalFaceUnlocks += it.faceDetected
             totalBuy += it.totalAmount
         }
-        pieEntries.add(
-            PieEntry(
-                totalFaceUnlocks.toFloat(),
-                getString(R.string.with_face_chart_data_title)
+        if (totalFaceUnlocks > 0L) {
+            pieEntries.add(
+                PieEntry(
+                    totalFaceUnlocks.toFloat(),
+                    getString(R.string.with_face_chart_data_title)
+                )
             )
-        )
-        pieEntries.add(
-            PieEntry(
-                totalBuy.minus(totalFaceUnlocks).toFloat(),
-                getString(R.string.without_face_chart_data_title)
+        }
+        val withoutFace = totalBuy.minus(totalFaceUnlocks)
+        if (withoutFace > 0L) {
+            pieEntries.add(
+                PieEntry(
+                    withoutFace.toFloat(),
+                    getString(R.string.without_face_chart_data_title)
+                )
             )
-        )
+        }
+        if (pieEntries.isEmpty()) {
+            pieEntries.add(PieEntry(0f, getString(R.string.without_face_chart_data_title)))
+        }
         val dataset = PieDataSet(pieEntries, "")
         dataset.colors = mutableListOf(
             requireContext().getColor(R.color.chart_pastel_apple),
@@ -283,7 +293,7 @@ open class StatisticsFragment : Fragment() {
         }
         val dataSet = BarDataSet(barEntries, "")
         dataSet.color = ContextCompat.getColor(requireContext(), R.color.chart_pastel_light_blue)
-        dataSet.valueTextSize = 16f
+        dataSet.valueTextSize = if (resources.configuration.screenWidthDp < 600) 10f else 16f
         val data = BarData(dataSet)
         data.setValueFormatter(object : ValueFormatter() {
             override fun getFormattedValue(value: Float): String? {
@@ -319,7 +329,7 @@ open class StatisticsFragment : Fragment() {
         }
         val dataSet = BarDataSet(barEntries, "")
         dataSet.color = ContextCompat.getColor(requireContext(), R.color.chart_pastel_electric)
-        dataSet.valueTextSize = 16f
+        dataSet.valueTextSize = if (resources.configuration.screenWidthDp < 600) 10f else 16f
         val data = BarData(dataSet)
         data.setValueFormatter(object : ValueFormatter() {
             override fun getFormattedValue(value: Float): String? {
@@ -333,14 +343,12 @@ open class StatisticsFragment : Fragment() {
         binding.pieTotalStats.apply {
             setTransparentCircleAlpha(0)
             animateXY(chartAnimationDuration, chartAnimationDuration, Easing.EaseOutCirc)
-            setDrawEntryLabels(true)
+            setDrawEntryLabels(false)
             description.isEnabled = false
             isDrawHoleEnabled = true
             setUsePercentValues(false)
-            setEntryLabelTextSize(16f)
-            setEntryLabelColor(Color.BLACK)
             setHoleColor(ContextCompat.getColor(requireContext(), android.R.color.transparent))
-            this.legend.isEnabled = false
+            configureLegend(this.legend)
         }
 
         val pieEntries = ArrayList<PieEntry>()
@@ -352,7 +360,7 @@ open class StatisticsFragment : Fragment() {
                 )
             )
         }
-        val dataSet = PieDataSet(pieEntries, getString(R.string.products))
+        val dataSet = PieDataSet(pieEntries, "")
         dataSet.colors = getChartColors(requireContext(), pieEntries.size).toMutableList()
         val data = PieData(dataSet)
         data.setDrawValues(false)
@@ -365,10 +373,14 @@ open class StatisticsFragment : Fragment() {
     }
 
     private fun setUpBarCharts(chart: BarChart) {
+        val compact = resources.configuration.screenWidthDp < 600
         chart.apply {
             xAxis.setCenterAxisLabels(false)
             xAxis.granularity = 1f
             xAxis.isGranularityEnabled = true
+            xAxis.setAvoidFirstLastClipping(true)
+            xAxis.textSize = if (compact) 11f else 14f
+            xAxis.labelRotationAngle = if (compact && chart !is HorizontalBarChart) -35f else 0f
             setTouchEnabled(false)
             isDoubleTapToZoomEnabled = false
             animateY(chartAnimationDuration, Easing.EaseOutSine)
@@ -381,20 +393,30 @@ open class StatisticsFragment : Fragment() {
             axisLeft.isEnabled = false
             axisRight.isEnabled = false
             xAxis.position = XAxis.XAxisPosition.BOTTOM
+            if (compact && chart !is HorizontalBarChart) {
+                setExtraBottomOffset(8f)
+            }
         }
+    }
+
+    private fun configureLegend(legend: Legend) {
+        legend.isEnabled = true
+        legend.isWordWrapEnabled = true
+        legend.textSize = 12f
+        legend.form = Legend.LegendForm.CIRCLE
+        legend.formSize = 10f
+        legend.maxSizePercent = 0.95f
     }
 
     private fun setUpBinaryBarCharts(chart: PieChart) {
         chart.apply {
             setTransparentCircleAlpha(0)
             animateXY(chartAnimationDuration, chartAnimationDuration, Easing.EaseOutCirc)
-            setDrawEntryLabels(true)
+            setDrawEntryLabels(false)
             description.isEnabled = false
             setUsePercentValues(false)
-            setEntryLabelTextSize(16f)
-            setEntryLabelColor(Color.BLACK)
             isDrawHoleEnabled = false
-            this.legend.isEnabled = false
+            configureLegend(this.legend)
         }
     }
 }

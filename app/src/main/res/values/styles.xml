@@ -103,7 +103,7 @@
     </style>
 
     <style name="StatsTitleStyle" parent="TextAppearance.Material3.TitleMedium">
-        <item name="android:textColor">?attr/colorSecondary</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
     </style>
 
     <style name="UserNameEditTextStyle" parent="ThemeOverlay.Material3.TextInputEditText">
