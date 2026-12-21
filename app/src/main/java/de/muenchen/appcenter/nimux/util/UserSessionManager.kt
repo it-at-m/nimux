@@ -8,7 +8,6 @@ import androidx.security.crypto.MasterKey
 import com.google.firebase.Firebase
 import com.google.firebase.firestore.DocumentReference
 import com.google.firebase.firestore.firestore
-import com.google.firebase.firestore.ktx.firestore
 
 class UserSessionManager(context: Context) {
 
@@ -37,7 +36,7 @@ class UserSessionManager(context: Context) {
     }
 
     suspend fun syncSessionInfoWithFirebase(uid: String): String {
-        val doc = com.google.firebase.ktx.Firebase.firestore.collection("userTenants").document(uid).get().await()
+        val doc = firestore.collection("userTenants").document(uid).get().await()
         return doc.getString("tenantId").toString()
     }
 

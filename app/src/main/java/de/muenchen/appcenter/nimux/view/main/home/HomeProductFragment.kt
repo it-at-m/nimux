@@ -329,6 +329,9 @@ class HomeProductFragment : Fragment() {
     }
 
     private fun moveToConfirm(donateItem: DonateItem) {
+        if (!isAdded) return
+        val navController = findNavController()
+        if (navController.currentDestination?.id != R.id.homeProductFragment) return
         val cardTransName = getString(R.string.trans_card_ausgeben_confirm)
         val nameTransName = getString(R.string.trans_name_ausgeben_confirm)
 
@@ -542,6 +545,9 @@ class HomeProductFragment : Fragment() {
     }
 
     private fun navToMultiBuyCheckout() {
+        if (!isAdded) return
+        val navController = findNavController()
+        if (navController.currentDestination?.id != R.id.homeProductFragment) return
         if (productAmountOverviewList.isEmpty()) {
             Toast.makeText(
                 requireContext(),
@@ -602,6 +608,7 @@ class HomeProductFragment : Fragment() {
 
         productAdapter.setOnItemClickListener(object : ProductHomeAdapter.ProductItemClickListener {
             override fun onItemClick(product: Product, cardView: View) {
+                if (!isAdded || findNavController().currentDestination?.id != R.id.homeProductFragment) return
                 lifecycleScope.launch(Dispatchers.IO) {
                     val donoActive = donateItemDataSource.getDonationItem(product.price)
                     lifecycleScope.launch(Dispatchers.Main) {
@@ -628,17 +635,21 @@ class HomeProductFragment : Fragment() {
     }
 
     private fun goToCheckout(product: Product) {
+        if (!isAdded) return
+        val navController = findNavController()
+        if (navController.currentDestination?.id != R.id.homeProductFragment) return
+        val user = binding.user ?: return
         val checkoutTransName = getString(R.string.checkout_card_trans_name)
 
         val extras = FragmentNavigatorExtras(binding.homeProductCompleteLayout to checkoutTransName)
         val fromFace = HomeProductFragmentArgs.fromBundle(requireArguments()).fromFaceRecon
         val action =
             HomeProductFragmentDirections.actionHomeProductFragmentToHomeCheckoutFragment(
-                binding.user!!,
+                user,
                 product, fromFace, false
             )
 
-        findNavController().navigate(action, extras)
+        navController.navigate(action, extras)
 
     }
 
