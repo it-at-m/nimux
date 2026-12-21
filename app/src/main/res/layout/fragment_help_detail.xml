@@ -8,6 +8,17 @@
         android:orientation="vertical">
 
 
+        <TextView
+            android:id="@+id/help_detail_language_notice"
+            style="@style/TextAppearance.Nimux.Supporting"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/default_margin_large"
+            android:layout_marginTop="@dimen/default_margin"
+            android:layout_marginEnd="@dimen/default_margin_large"
+            android:text="@string/help_language_fallback_notice"
+            android:visibility="gone" />
+
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/help_detail_card"
             style="@style/HelpItemCardStyle"

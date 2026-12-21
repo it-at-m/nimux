@@ -114,8 +114,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/user_settings_section_title_ai"
-                            android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
-                            android:textColor="?colorPrimary" />
+                            android:textAppearance="@style/TextAppearance.Nimux.SectionHeader" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/edit_user_add_facial_data_button"
@@ -189,8 +188,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/user_settings_section_title_privacy"
-                            android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
-                            android:textColor="?colorPrimary" />
+                            android:textAppearance="@style/TextAppearance.Nimux.SectionHeader" />
 
                         <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/edit_user_credit_visible_switch"
@@ -236,8 +234,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/user_settings_section_title_pin"
-                            android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
-                            android:textColor="?colorPrimary" />
+                            android:textAppearance="@style/TextAppearance.Nimux.SectionHeader" />
 
                         <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/edit_user_require_pin_switch"

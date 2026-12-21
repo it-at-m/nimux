@@ -1,19 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:animateLayoutChanges="true"
-    android:nestedScrollingEnabled="true"
     android:orientation="vertical"
     tools:context="de.muenchen.appcenter.nimux.view.main.help.HelpFragment">
 
+    <TextView
+        android:id="@+id/help_language_notice"
+        style="@style/TextAppearance.Nimux.Supporting"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/default_margin_large"
+        android:layout_marginTop="@dimen/default_margin"
+        android:layout_marginEnd="@dimen/default_margin_large"
+        android:text="@string/help_language_fallback_notice"
+        android:visibility="gone" />
+
     <androidx.recyclerview.widget.RecyclerView
-        android:scrollbars="vertical"
-        android:fadeScrollbars="false"
         android:id="@+id/help_rv"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fadeScrollbars="false"
+        android:scrollbars="vertical"
         tools:listitem="@layout/help_item_layout" />
 
-</FrameLayout>
+</LinearLayout>

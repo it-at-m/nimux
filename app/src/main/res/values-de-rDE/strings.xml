@@ -98,12 +98,12 @@
     <string name="select_product_title">Buchen</string>
     <string name="enter_pin">PIN eingeben</string>
     <string name="confirm_pin">PIN bestätigen</string>
-    <string name="credit_visible_switch">Guthaben für jeden sichtbar</string>
-    <string name="pin_confirmation_switch">PIN benötigt zur Bestätigung</string>
+    <string name="credit_visible_switch">Guthaben für alle sichtbar</string>
+    <string name="pin_confirmation_switch">4-stellige PIN verlangen</string>
     <string name="add_user_pin_error">Bitte gib eine 4-stellige PIN ein</string>
     <string name="add_user_confirm_pin_error">PIN stimmt nicht überein</string>
     <string name="edit_user">Person bearbeiten</string>
-    <string name="collect_data">Personalisierte Statistiken berechnen</string>
+    <string name="collect_data">Nutzungsstatistik berechnen</string>
     <string name="enter_old_pin">Alte PIN eingeben</string>
     <string name="enter_new_pin">Neue PIN eingeben</string>
     <string name="change_pin">PIN ändern</string>
@@ -170,7 +170,7 @@
     <string name="donate_amount_chip_text">Betrag spenden / Event</string>
     <string name="multi_order_fragment_title">Produkte auswählen</string>
     <string name="confirm_purchase_button_text">Checkout</string>
-    <string name="amount_item">%1s x %2s</string>
+    <string name="amount_item">%1$s x %2$s</string>
     <string name="total">Gesamt:</string>
     <string name="other_options_button_layout_title">Andere Optionen:</string>
     <string name="no_products_selected_toast">Wähle mindestens ein Produkt um fortzufahren</string>
@@ -230,7 +230,7 @@
     <string name="delete_user_stats_alert_message">Bist Du Dir sicher, dass Du alle Deine bisherigen Statistiken löschen möchtest? Sie können nicht wiederhergestellt werden</string>
     <string name="pin_brute_force_string_seconds">%1d Sekunden bis Du es erneut versuchen kannst</string>
     <string name="pin_brute_force_string_minutes">%1d Minuten bis Du es erneut versuchen kannst</string>
-    <string name="user_settings_section_title_ai">Künstliche Intelligenz</string>
+    <string name="user_settings_section_title_ai">Gesichtserkennung</string>
     <string name="user_settings_section_title_privacy">Privatsphäre</string>
     <string name="user_settings_section_title_pin">Sicherheit</string>
     <string name="charts_title_face_detect">Gesichtserkennung zum Kauf benutzt</string>
@@ -263,7 +263,7 @@
     <string name="enter_valid_amount_error">Bitte einen gültigen Betrag eingeben</string>
     <string name="mail_invalid">Keine gültige E-Mail</string>
     <string name="entered_amount_wrong_toast">Eingetragener Betrag kann nicht verarbeitet werden</string>
-    <string name="current_fee_hint_string">Gebühr Stand 01.07.2022: %.2f%% + %.2f€\nDie tatsächliche Gebühr von PayPal kann abweichen.</string>
+    <string name="current_fee_hint_string">Gebühr Stand 01.07.2022: %1$.2f%% + %2$.2f€\nDie tatsächliche Gebühr von PayPal kann abweichen.</string>
     <string name="cant_establish_connection_toast">Verbindungsaufbau fehlgeschlagen</string>
     <string name="no_response_toast">Keine Antwort von PayPal erhalten</string>
     <string name="error_creating_token_toast">Fehler beim Erstellen des Tokens aufgetreten</string>
@@ -282,7 +282,7 @@
     <string name="new_password_hint">Neues Passwort</string>
     <string name="confirm_new_password_hint">Neues Passwort bestätigen</string>
     <string name="suggest_users_title">Nutzer vorschlagen</string>
-    <string name="suggest_user_hint">Hier kannst Du neue Nutzer vorschlagen bzw. Deinen eigenen Nutzer erstellen, welcher dann von einem/einer Administrator:in genehmigt werden kann. \nFalls Du möchtest dass Dein Nutzer sofort zur Verfügung steht, kontaktiere einen Admin um Dir einen Nutzer zu erstellen oder um Deinen erstellten Nutzer freizugeben.</string>
+    <string name="suggest_user_hint">Schlage hier einen neuen Nutzer vor. Ein Administrator muss den Vorschlag genehmigen, bevor der Nutzer am Kiosk erscheint.</string>
     <string name="suggest_user_button">Nutzer vorschlagen</string>
     <string name="pw_no_match_error">Passwörter stimmen nicht überein</string>
     <string name="change_pw_alert_title">Passwort ändern?</string>
@@ -342,7 +342,7 @@
     <string name="support_card_message"><![CDATA[Mit deiner Spende hilfst du bei der Finanzierung des nächsten Events <3]]></string>
     <string name="paid_invoice_menu_title">Prüfen ob Rechnungen bezahlt wurden</string>
     <string name="standby_settings_section_title">Standby</string>
-    <string name="settings_ai_section_title">Künstliche Intelligenz</string>
+    <string name="settings_ai_section_title">Gesichtserkennung</string>
     <string name="settings_section_other_title">Anderes</string>
     <string name="check_for_paid_invoices_switch">Periodisch bezahlte PayPal-Rechnungen prüfen</string>
     <string name="check_for_paid_invoices_switch_hint">Aktiviere dies nur auf dem Hauptgerät, auf dem Rechnungen erstellt werden. \nWenn du manuell bezahlte Rechnungen synchronisieren willst, drücke auf das 3 Punkte Menü (oben rechts)</string>

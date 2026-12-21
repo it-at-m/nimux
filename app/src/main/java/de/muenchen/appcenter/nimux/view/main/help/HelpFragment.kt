@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.core.view.doOnPreDraw
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.navigation.fragment.findNavController
@@ -60,6 +61,8 @@ class HelpFragment : Fragment(), HelpAdapter.HelpItemClickListener {
         }
 
         setupRv()
+        val appLanguage = resources.configuration.locales[0].language
+        binding.helpLanguageNotice.isVisible = appLanguage != "de"
     }
 
     private fun setupRv() {

@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.transition.MaterialContainerTransform
@@ -39,6 +40,8 @@ class HelpDetailFragment : Fragment() {
         val helpItem = HelpDetailFragmentArgs.fromBundle(requireArguments()).helpItem
         binding.helpTitleTv.text = helpItem.title.replace("\\n", "\n", true)
         binding.helpBodyTv.text = helpItem.body.replace("\\n", "\n", true)
+        val appLanguage = resources.configuration.locales[0].language
+        binding.helpDetailLanguageNotice.isVisible = appLanguage != helpItem.resolvedLanguage()
 
         binding.parentLayout.setOnClickListener { findNavController().popBackStack() }
         binding.helpDetailCard.setOnClickListener { findNavController().popBackStack() }

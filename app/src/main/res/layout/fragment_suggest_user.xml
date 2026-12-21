@@ -54,9 +54,7 @@
                         android:layout_marginTop="@dimen/group_seperation_margin"
                         android:layout_marginEnd="@dimen/default_margin_large"
                         android:text="@string/suggest_user_hint"
-                        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-                        android:alpha="0.8"
-                        android:textColor="?colorOnBackground"
+                        android:textAppearance="@style/TextAppearance.Nimux.Supporting"
                         app:layout_constraintTop_toBottomOf="@id/name_input_layout"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"/>
