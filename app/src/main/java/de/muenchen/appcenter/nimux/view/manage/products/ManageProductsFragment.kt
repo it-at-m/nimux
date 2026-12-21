@@ -3,19 +3,14 @@ package de.muenchen.appcenter.nimux.view.manage.products
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.LayoutInflater
-import android.view.Menu
-import android.view.MenuInflater
-import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -24,14 +19,12 @@ import com.firebase.ui.firestore.FirestoreRecyclerOptions
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.firestore.DocumentSnapshot
-import com.google.firebase.firestore.ktx.toObject
 import dagger.hilt.android.AndroidEntryPoint
 import de.muenchen.appcenter.nimux.R
 import de.muenchen.appcenter.nimux.databinding.FragmentManageProductsBinding
 import de.muenchen.appcenter.nimux.model.Product
 import de.muenchen.appcenter.nimux.repositories.ProductsRepository
 import de.muenchen.appcenter.nimux.util.getProductIcon
-import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -86,35 +79,10 @@ class ManageProductsFragment : Fragment(), ManageProductsAdapter.OnItemClickList
             RecyclerView.Adapter.StateRestorationPolicy.PREVENT_WHEN_EMPTY
         adapter.setOnItemClickListener(this)
 
-        setHasOptionsMenu(true)
         return binding.root
     }
 
-    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
-        inflater.inflate(R.menu.fragment_manage_menu, menu)
-    }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
-            R.id.menu_check_network_action -> {
-                lifecycleScope.launch {
-                    if (productsRepository.connectedOnline())
-                        Toast.makeText(
-                            requireContext(),
-                            getString(R.string.network_check_successful),
-                            Toast.LENGTH_SHORT
-                        ).show()
-                    else
-                        MaterialAlertDialogBuilder(requireContext())
-                            .setTitle(getString(R.string.network_check_failed))
-                            .setPositiveButton(R.string.ok, null)
-                            .show()
-                }
-            }
-        }
-
-        return super.onOptionsItemSelected(item)
-    }
 
     override fun onStart() {
         super.onStart()
@@ -132,7 +100,7 @@ class ManageProductsFragment : Fragment(), ManageProductsAdapter.OnItemClickList
     }
 
     override fun onItemClick(documentSnapshot: DocumentSnapshot, position: Int) {
-        val currentProduct: Product = documentSnapshot.toObject()!!
+        val currentProduct: Product = documentSnapshot.toObject(Product::class.java)!!
         binding.productListRv.isVerticalScrollBarEnabled = false
         findNavController().navigate(
             ManageProductsFragmentDirections.actionManageProductsFragmentToProductItemFragment(

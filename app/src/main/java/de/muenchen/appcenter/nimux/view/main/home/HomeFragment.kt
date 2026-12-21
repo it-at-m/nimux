@@ -20,11 +20,8 @@ import androidx.transition.Fade
 import com.firebase.ui.firestore.FirestoreRecyclerAdapter
 import com.firebase.ui.firestore.FirestoreRecyclerOptions
 import com.google.android.material.transition.MaterialContainerTransform
-import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.Query
-import com.google.firebase.firestore.ktx.firestore
-import com.google.firebase.ktx.Firebase
 import dagger.hilt.android.AndroidEntryPoint
 import de.muenchen.appcenter.nimux.R
 import de.muenchen.appcenter.nimux.databinding.FragmentHomeBinding
@@ -60,7 +57,6 @@ class HomeFragment : Fragment(), UserAdapter.UserItemClickListener {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
-        Firebase.firestore(FirebaseApp.initializeApp(requireContext())!!)
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
     }

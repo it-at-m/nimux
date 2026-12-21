@@ -95,6 +95,22 @@ class SettingsFragment : Fragment() {
                 }
             }
         }
+        binding.settingsCheckConnection.setOnClickListener {
+            lifecycleScope.launchWhenStarted {
+                if (usersRepository.connectedOnline()) {
+                    Toast.makeText(
+                        requireContext(),
+                        getString(R.string.network_check_successful),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                } else {
+                    MaterialAlertDialogBuilder(requireContext())
+                        .setTitle(getString(R.string.network_check_failed))
+                        .setPositiveButton(R.string.ok, null)
+                        .show()
+                }
+            }
+        }
     }
 
     private fun performLogOut() {

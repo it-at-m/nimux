@@ -2,18 +2,13 @@ package de.muenchen.appcenter.nimux.view.manage.users
 
 import android.os.Bundle
 import android.view.LayoutInflater
-import android.view.Menu
-import android.view.MenuInflater
-import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import android.widget.Toast
 import androidx.core.view.isVisible
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -22,14 +17,12 @@ import com.firebase.ui.firestore.FirestoreRecyclerOptions
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.firestore.DocumentSnapshot
-import com.google.firebase.firestore.ktx.toObject
 import dagger.hilt.android.AndroidEntryPoint
 import de.muenchen.appcenter.nimux.R
 import de.muenchen.appcenter.nimux.databinding.FragmentManageUsersBinding
 import de.muenchen.appcenter.nimux.model.User
 import de.muenchen.appcenter.nimux.repositories.UsersRepository
 import de.muenchen.appcenter.nimux.viewmodel.manage.users.ManageUsersViewModel
-import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -54,39 +47,13 @@ class ManageUsersFragment : Fragment(), ManageUserAdapter.OnItemClickListener {
             false
         )
 
-        setHasOptionsMenu(true)
-
         return binding.root
     }
 
-    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
-        inflater.inflate(R.menu.fragment_manage_menu, menu)
-    }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
-            R.id.menu_check_network_action -> {
-                lifecycleScope.launch {
-                    if (usersRepository.connectedOnline())
-                        Toast.makeText(
-                            requireContext(),
-                            getString(R.string.network_check_successful),
-                            Toast.LENGTH_SHORT
-                        ).show()
-                    else
-                        MaterialAlertDialogBuilder(requireContext())
-                            .setTitle(getString(R.string.network_check_failed))
-                            .setPositiveButton(R.string.ok, null)
-                            .show()
-                }
-            }
-        }
-
-        return super.onOptionsItemSelected(item)
-    }
 
     override fun onItemClick(documentSnapshot: DocumentSnapshot, position: Int) {
-        val currentUser: User = documentSnapshot.toObject()!!
+        val currentUser: User = documentSnapshot.toObject(User::class.java)!!
         binding.userListRv.isVerticalScrollBarEnabled = false
         val action =
             ManageUsersFragmentDirections.actionManageUsersFragmentToManageUserItem(currentUser)

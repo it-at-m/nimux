@@ -1,12 +1,11 @@
 package de.muenchen.appcenter.nimux.view.manage.history
 
 import android.os.Bundle
-import android.view.*
-import android.widget.Toast
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.tabs.TabLayoutMediator
 import dagger.hilt.android.AndroidEntryPoint
 import de.muenchen.appcenter.nimux.R
@@ -14,7 +13,6 @@ import de.muenchen.appcenter.nimux.databinding.FragmentHistoryListBinding
 import de.muenchen.appcenter.nimux.repositories.OtherRepository
 import de.muenchen.appcenter.nimux.repositories.ProductsRepository
 import de.muenchen.appcenter.nimux.repositories.UsersRepository
-import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -33,36 +31,12 @@ class HistoryListFragment : Fragment() {
     ): View {
 
         // Inflate the layout for this fragment
-        setHasOptionsMenu(true)
-
         _binding = FragmentHistoryListBinding.inflate(inflater,container,false)
         return binding.root
     }
 
 
-    override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
-        inflater.inflate(R.menu.fragment_manage_menu, menu)
-    }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
-            R.id.menu_check_network_action -> {
-                lifecycleScope.launch {
-                    if (usersRepository.connectedOnline())
-                        Toast.makeText(requireContext(),
-                            getString(R.string.network_check_successful),
-                            Toast.LENGTH_SHORT).show()
-                    else
-                        MaterialAlertDialogBuilder(requireContext())
-                            .setTitle(getString(R.string.network_check_failed))
-                            .setPositiveButton(R.string.ok, null)
-                            .show()
-                }
-            }
-        }
-
-        return super.onOptionsItemSelected(item)
-    }
 
     override fun onDestroyView() {
         super.onDestroyView()
