@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import de.muenchen.appcenter.nimux.databinding.FragmentManageOverviewBinding
@@ -20,13 +19,6 @@ class ManageOverviewFragment : Fragment() {
     ): View? {
         _binding = FragmentManageOverviewBinding.inflate(inflater,container,false)
         return binding.root
-    }
-
-    override fun onResume() {
-        super.onResume()
-        (activity as AppCompatActivity)
-            .supportActionBar
-            ?.setDisplayHomeAsUpEnabled(false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

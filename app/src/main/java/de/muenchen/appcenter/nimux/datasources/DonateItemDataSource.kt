@@ -3,7 +3,7 @@ package de.muenchen.appcenter.nimux.datasources
 import android.util.Log
 import com.google.firebase.firestore.CollectionReference
 import com.google.firebase.firestore.DocumentReference
-import dagger.internal.Provider
+import de.muenchen.appcenter.nimux.hilt.TenantReferenceProvider
 import de.muenchen.appcenter.nimux.model.DonateItem
 import de.muenchen.appcenter.nimux.model.Product
 import de.muenchen.appcenter.nimux.repositories.ProductsRepository
@@ -17,7 +17,7 @@ import java.util.Calendar
 import javax.inject.Inject
 
 class DonateItemDataSource @Inject constructor(
-    private val tenantRefProvider: Provider<DocumentReference>
+    private val tenantRefProvider: TenantReferenceProvider
 ) {
     private val tag = "DonateDataSource"
     private val donateItemId = "donationItem"

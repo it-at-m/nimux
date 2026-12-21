@@ -127,9 +127,6 @@ class HomeProductFragment : Fragment() {
         binding.otherOptionsButtonHomeProduct.text = getString(R.string.single_buy_menu_title)
         setUpSingleBuy()
         binding.lifecycleOwner = viewLifecycleOwner
-        (activity as AppCompatActivity)
-            .supportActionBar
-            ?.setDisplayHomeAsUpEnabled(false)
     }
 
     @SuppressLint("RestrictedApi")

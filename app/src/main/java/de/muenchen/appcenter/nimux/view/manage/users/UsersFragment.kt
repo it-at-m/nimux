@@ -1,6 +1,5 @@
 package de.muenchen.appcenter.nimux.view.manage.users
 
-import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -10,8 +9,6 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import com.google.firebase.firestore.ktx.firestore
-import com.google.firebase.ktx.Firebase
 import dagger.hilt.android.AndroidEntryPoint
 import de.muenchen.appcenter.nimux.R
 import de.muenchen.appcenter.nimux.databinding.FragmentUsersBinding
@@ -27,10 +24,6 @@ class UsersFragment : Fragment() {
     private lateinit var binding: FragmentUsersBinding
     @Inject lateinit var sessionManager: UserSessionManager
 
-    override fun onAttach(context: Context) {
-        super.onAttach(context)
-        Firebase.firestore
-    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
