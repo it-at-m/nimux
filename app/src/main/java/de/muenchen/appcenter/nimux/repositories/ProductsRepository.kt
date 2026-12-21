@@ -23,7 +23,7 @@ class ProductsRepository @Inject constructor() {
         return productDataSource.productExistsCheck(productName)
     }
 
-    fun addRefillableProduct(
+    suspend fun addRefillableProduct(
         name: String,
         price: Double,
         productIcon: Int,
@@ -41,7 +41,7 @@ class ProductsRepository @Inject constructor() {
         )
     }
 
-    fun addNonRefillableProduct(name: String, price: Double, productIcon: Int) {
+    suspend fun addNonRefillableProduct(name: String, price: Double, productIcon: Int) {
         productDataSource.addProduct(Product(name, price, productIcon))
     }
 
@@ -57,7 +57,7 @@ class ProductsRepository @Inject constructor() {
         return productDataSource.getTotalStatQuery()
     }
 
-    fun deleteProduct(id: String) {
+    suspend fun deleteProduct(id: String) {
         productDataSource.deleteProduct(id)
     }
 
@@ -75,7 +75,7 @@ class ProductsRepository @Inject constructor() {
         productDataSource.addStock(id, amount)
     }
 
-    fun updateProduct(
+    suspend fun updateProduct(
         id: String,
         price: Double,
         productIcon: Int,

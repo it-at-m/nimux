@@ -2,7 +2,7 @@ package de.muenchen.appcenter.nimux.datasources
 
 import com.google.firebase.firestore.DocumentReference
 import com.google.firebase.firestore.Query
-import dagger.internal.Provider
+import de.muenchen.appcenter.nimux.hilt.TenantReferenceProvider
 import de.muenchen.appcenter.nimux.model.User
 import de.muenchen.appcenter.nimux.util.collection_suggest_users
 import de.muenchen.appcenter.nimux.util.stringToStringSortID
@@ -10,7 +10,7 @@ import kotlinx.coroutines.CompletableDeferred
 import javax.inject.Inject
 
 class UserSuggestionDataSource @Inject constructor(
-    private val tenantRefProvider: Provider<DocumentReference>
+    private val tenantRefProvider: TenantReferenceProvider
 ) {
     @Inject
     lateinit var userDataSource: UserDataSource

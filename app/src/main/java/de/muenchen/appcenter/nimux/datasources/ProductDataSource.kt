@@ -2,14 +2,13 @@ package de.muenchen.appcenter.nimux.datasources
 
 import android.os.Build
 import android.os.Parcelable
-import android.util.Log
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.CollectionReference
 import com.google.firebase.firestore.DocumentReference
+import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.Query
 import com.google.firebase.firestore.Source
-import com.google.firebase.firestore.ktx.toObject
-import dagger.internal.Provider
+import de.muenchen.appcenter.nimux.hilt.TenantReferenceProvider
 import de.muenchen.appcenter.nimux.model.Product
 import de.muenchen.appcenter.nimux.model.TotalStatsDoc
 import de.muenchen.appcenter.nimux.model.User
@@ -24,17 +23,16 @@ import de.muenchen.appcenter.nimux.util.productlog_description_add_stock
 import de.muenchen.appcenter.nimux.util.productlog_description_delete_product
 import de.muenchen.appcenter.nimux.util.productlog_description_update
 import de.muenchen.appcenter.nimux.util.stringToStringSortID
-import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.tasks.await
 import kotlinx.parcelize.Parcelize
 import timber.log.Timber
 import java.util.Calendar
 import java.util.Date
+import java.util.Locale
 import javax.inject.Inject
 
 class ProductDataSource @Inject constructor(
-    private val tenantRefProvider: Provider<DocumentReference>
+    private val tenantRefProvider: TenantReferenceProvider
 ) {
 
     private val collectionProductRef: CollectionReference?
@@ -42,7 +40,7 @@ class ProductDataSource @Inject constructor(
 
     private fun requireCollectionProductRef(): CollectionReference {
         return collectionProductRef
-            ?: throw IllegalStateException("Tenant missing – user is not logged in")
+            ?: throw IllegalStateException("Tenant missing - user is not logged in")
     }
 
     private val collectionProductLogsRef: CollectionReference?
@@ -50,16 +48,15 @@ class ProductDataSource @Inject constructor(
 
     private fun requireCollectionProductLogsRef(): CollectionReference {
         return collectionProductLogsRef
-            ?: throw IllegalStateException("Tenant missing – user is not logged in")
+            ?: throw IllegalStateException("Tenant missing - user is not logged in")
     }
-
 
     private val statisticRef: CollectionReference?
         get() = tenantRefProvider.get()?.collection(collection_stats)
 
     private fun requireStatisticRef(): CollectionReference {
         return statisticRef
-            ?: throw IllegalStateException("Tenant missing – user is not logged in")
+            ?: throw IllegalStateException("Tenant missing - user is not logged in")
     }
 
     fun totalStatQuery(): CollectionReference {
@@ -74,36 +71,32 @@ class ProductDataSource @Inject constructor(
     }
 
     suspend fun checkOnlineConnection(): Boolean {
-
-        var connected = true
-        try {
+        return try {
             requireCollectionProductRef().get(Source.SERVER).await()
+            true
         } catch (e: Exception) {
-            connected = false
             Timber.d("ConnectCheck failure: $e")
+            false
         }
-        return connected
     }
 
     suspend fun getAllProducts(): List<Product> {
-        val res = CompletableDeferred<List<Product>>()
-        var products = mutableListOf<Product>()
-        requireCollectionProductRef().get(Source.SERVER).addOnCompleteListener {
-            products = it.result.toObjects(Product::class.java)
-            res.complete(products)
+        return try {
+            requireCollectionProductRef().get(Source.SERVER).await().toObjects(Product::class.java)
+        } catch (e: Exception) {
+            Timber.e(e, "Failed to load all products")
+            emptyList()
         }
-        return res.await()
     }
 
     suspend fun getProduct(id: String): Product {
-        var product = Product()
-        requireCollectionProductRef().document(id).get().addOnCompleteListener {
-            if (it.isSuccessful && it.result != null) {
-                product = it.result?.toObject<Product>()!!
-            }
-        }.await()
-        delay(20)
-        return product
+        return try {
+            requireCollectionProductRef().document(id).get().await()
+                .toObject(Product::class.java) ?: Product()
+        } catch (e: Exception) {
+            Timber.e(e, "Failed to load product $id")
+            Product()
+        }
     }
 
     fun getProductQuery(): Query {
@@ -128,41 +121,39 @@ class ProductDataSource @Inject constructor(
     }
 
     suspend fun productExistsCheck(productName: String): Boolean {
-        var productExists = false
-        requireCollectionProductRef().get().addOnSuccessListener { result ->
-            for (document in result) {
-                if (document.id == stringToStringSortID(productName))
-                    productExists = true
-            }
-        }.await()
-        return productExists
+        val expectedId = stringToStringSortID(productName)
+        return requireCollectionProductRef().get().await().any { it.id == expectedId }
     }
 
-    fun addProduct(product: Product) {
-        requireCollectionProductRef().document(product.stringSortID).set(product)
+    suspend fun addProduct(product: Product) {
+        requireCollectionProductRef().document(product.stringSortID).set(product).await()
         logProductAction(product.stringSortID, productlog_description_add_product)
     }
 
-    fun deleteProduct(id: String) {
+    suspend fun deleteProduct(id: String) {
+        requireCollectionProductRef().document(id).delete().await()
         logProductAction(id, productlog_description_delete_product)
-        requireCollectionProductRef().document(id).delete()
     }
 
-    fun updateProduct(
+    suspend fun updateProduct(
         id: String,
         price: Double,
         productIcon: Int,
         currentStock: Int,
         refillSize: Int,
     ) {
-        val product = requireCollectionProductRef().document(id)
-        product.update("price", price)
-        product.update("productIcon", productIcon)
-        product.update("currentStock", currentStock)
-        product.update("refillSize", refillSize)
+        requireCollectionProductRef().document(id).update(
+            mapOf(
+                "price" to price,
+                "productIcon" to productIcon,
+                "currentStock" to currentStock,
+                "refillSize" to refillSize,
+            )
+        ).await()
         logProductAction(
             id,
-            String.Companion.format(
+            String.format(
+                Locale.getDefault(),
                 productlog_description_update,
                 price.toString(),
                 productIcon.toString(),
@@ -173,19 +164,22 @@ class ProductDataSource @Inject constructor(
     }
 
     suspend fun addStock(prodID: String, amount: Int) {
-        var currentStock = 0
-
-        requireCollectionProductRef().document(prodID).get().addOnSuccessListener {
-            currentStock = it.get("currentStock").toString().toInt()
-        }.await()
-
-        requireCollectionProductRef().document(prodID).update("currentStock", currentStock + amount)
+        requireCollectionProductRef().document(prodID)
+            .update("currentStock", FieldValue.increment(amount.toLong()))
+            .await()
         logProductAction(prodID, productlog_description_add_stock, amount)
     }
 
-    private fun logProductAction(id: String, description: String, amount: Int = 0) {
-        val log = ProductLog(id, description, amount)
-        requireCollectionProductLogsRef().add(log)
+    private suspend fun logProductAction(id: String, description: String, amount: Int = 0) {
+        val logs = requireCollectionProductLogsRef()
+        try {
+            val log = ProductLog(id, description, amount)
+            logs.add(log).await()
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Timber.w(e, "Failed to write product log for $id")
+        }
     }
 
     suspend fun productBought(
@@ -196,9 +190,10 @@ class ProductDataSource @Inject constructor(
         productDetected: Boolean,
         currentUser: User?
     ) {
-        if (product.refillSize > 0)
+        if (product.refillSize > 0) {
             requireCollectionProductRef().document(product.stringSortID)
-                .update("currentStock", product.currentStock - amount)
+                .update("currentStock", FieldValue.increment(-amount.toLong())).await()
+        }
         newAddStats(userId, product, amount, faceDetected, productDetected, currentUser)
     }
 
@@ -210,36 +205,50 @@ class ProductDataSource @Inject constructor(
         productDetected: Boolean,
         currentUser: User?,
     ) {
-        totalStatQuery().document(product.stringSortID + coll_stats_main_doc).get()
-            .addOnSuccessListener {
-                val totalDoc =
-                    it.toObject(TotalStatsDoc::class.java) ?: TotalStatsDoc(
+        try {
+            val totalDocument = totalStatQuery()
+                .document(product.stringSortID + coll_stats_main_doc)
+            val userDocument = if (currentUser?.collectData == true) {
+                userStatQuery().collection(userId + "stats")
+                    .document(product.stringSortID + coll_stats_main_doc)
+            } else {
+                null
+            }
+            val firestore = totalDocument.firestore
+            firestore.runTransaction { transaction ->
+                // Firestore requires all reads before any writes in a transaction.
+                val totalDoc = transaction.get(totalDocument)
+                    .toObject(TotalStatsDoc::class.java)
+                    ?: TotalStatsDoc(
                         product.stringSortID,
                         product.name,
                         firstTimeStamp = Calendar.getInstance().time
                     )
-                totalStatQuery().document(product.stringSortID + coll_stats_main_doc).set(
+                val userDoc = userDocument?.let { document ->
+                    transaction.get(document)
+                        .toObject(TotalStatsDoc::class.java)
+                        ?: TotalStatsDoc(
+                            product.stringSortID,
+                            product.name,
+                            firstTimeStamp = Calendar.getInstance().time
+                        )
+                }
+                transaction.set(
+                    totalDocument,
                     updateTotalStatDoc(totalDoc, amount, faceDetected, productDetected)
                 )
-            }
-        if (currentUser != null)
-            if (currentUser.collectData)
-                userStatQuery().collection(userId + "stats")
-                    .document(product.stringSortID + coll_stats_main_doc).get()
-                    .addOnSuccessListener {
-                        val userDoc =
-                            it.toObject(TotalStatsDoc::class.java) ?: TotalStatsDoc(
-                                product.stringSortID,
-                                product.name,
-                                firstTimeStamp = Calendar.getInstance().time
-                            )
-                        userStatQuery().collection(userId + "stats")
-                            .document(product.stringSortID + coll_stats_main_doc).set(
-                                updateTotalStatDoc(userDoc, amount, faceDetected, productDetected)
-                            )
-                    }
+                if (userDocument != null && userDoc != null) {
+                    transaction.set(
+                        userDocument,
+                        updateTotalStatDoc(userDoc, amount, faceDetected, productDetected)
+                    )
+                }
+                null
+            }.await()
+        } catch (e: Exception) {
+            Timber.e(e, "Failed to update stats for product ${product.stringSortID}")
+        }
     }
-
 }
 
 @Parcelize
