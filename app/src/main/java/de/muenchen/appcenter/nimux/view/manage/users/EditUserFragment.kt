@@ -13,8 +13,6 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
-import androidx.security.crypto.EncryptedSharedPreferences
-import androidx.security.crypto.MasterKey
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputLayout
 import dagger.hilt.android.AndroidEntryPoint
@@ -22,8 +20,7 @@ import de.muenchen.appcenter.nimux.R
 import de.muenchen.appcenter.nimux.databinding.EditUserFragmentBinding
 import de.muenchen.appcenter.nimux.datasources.ProductDataSource
 import de.muenchen.appcenter.nimux.util.hideKeyboard
-import de.muenchen.appcenter.nimux.util.recognition.FaceRecognitionModule.reloadFromEncryptedPrefs
-import de.muenchen.appcenter.nimux.util.recognition.tflite.SimilarityClassifier
+import de.muenchen.appcenter.nimux.util.recognition.FaceRegistry
 import de.muenchen.appcenter.nimux.util.showNetworkHint
 import de.muenchen.appcenter.nimux.viewmodel.manage.users.EditUserViewModel
 import javax.inject.Inject
@@ -39,7 +36,7 @@ class EditUserFragment : Fragment() {
     private val viewModel: EditUserViewModel by viewModels()
 
     @Inject
-    lateinit var faceNet: SimilarityClassifier
+    lateinit var faceRegistry: FaceRegistry
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -67,22 +64,9 @@ class EditUserFragment : Fragment() {
 
     private fun setUpFacialRecognitionButtons() {
         val userId = viewModel.user.stringSortID
+        val faceAdded = faceRegistry.hasFace(userId)
 
-        val masterKey = MasterKey.Builder(requireContext())
-            .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-            .build()
-
-        val encryptedPrefs = EncryptedSharedPreferences.create(
-            requireContext(),
-            "secure_face_embeddings",
-            masterKey,
-            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
-        )
-
-        val faceAdded = encryptedPrefs.getString(userId, null)
-
-        if (faceAdded != null) {
+        if (faceAdded) {
             binding.editUserAddFacialDataButton.visibility = View.GONE
             binding.editUserDeleteFacialDataButton.visibility = View.VISIBLE
 
@@ -91,8 +75,7 @@ class EditUserFragment : Fragment() {
                     .setTitle(getString(R.string.delete_facial_data_dialog_title))
                     .setMessage(getString(R.string.delete_facial_data_dialog_message))
                     .setPositiveButton(getString(R.string.yes)) { _, _ ->
-                        encryptedPrefs.edit().remove(userId).apply()
-                        faceNet.reloadFromEncryptedPrefs(requireContext())
+                        faceRegistry.unregisterUser(userId)
                         setUpFacialRecognitionButtons()
                     }
                     .setNegativeButton(getString(R.string.no), null)

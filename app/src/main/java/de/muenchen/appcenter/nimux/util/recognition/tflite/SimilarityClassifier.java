@@ -25,6 +25,10 @@ public interface SimilarityClassifier {
 
   void register(String name, Recognition recognition);
 
+  void unregister(String name);
+
+  void clear();
+
   List<Recognition> recognizeImage(Bitmap bitmap, boolean getExtra);
 
   void enableStatLogging(final boolean debug);
@@ -113,7 +117,7 @@ public interface SimilarityClassifier {
       }
 
       if (distance != null) {
-        resultString += String.format("(%.1f%%) ", distance * 100.0f);
+        resultString += String.format(java.util.Locale.ROOT, "(%.1f%%) ", distance * 100.0f);
       }
 
       if (location != null) {

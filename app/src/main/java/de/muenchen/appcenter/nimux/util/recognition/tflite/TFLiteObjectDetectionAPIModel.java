@@ -96,20 +96,20 @@ public class TFLiteObjectDetectionAPIModel
     // Face Mask Detector Output
     private float[][] output;
 
-    private Context mContext;
-
     private HashMap<String, Recognition> registered = new HashMap<>();
 
     public void register(String name, Recognition rec) {
         registered.put(name, rec);
-        SharedPreferences sharedPrefs = mContext.getSharedPreferences("saved_faces", Context.MODE_PRIVATE);
-        SharedPreferences.Editor editor = sharedPrefs.edit();
-        for (String s : registered.keySet()) {
-            Gson gson = new Gson();
-            String json = gson.toJson(registered.get(s));
-            editor.putString(s, json);
-        }
-        editor.apply();
+    }
+
+    @Override
+    public void unregister(String name) {
+        registered.remove(name);
+    }
+
+    @Override
+    public void clear() {
+        registered.clear();
     }
 
     private TFLiteObjectDetectionAPIModel() {
@@ -148,19 +148,6 @@ public class TFLiteObjectDetectionAPIModel
             throws IOException {
 
         final TFLiteObjectDetectionAPIModel d = new TFLiteObjectDetectionAPIModel();
-
-        d.mContext = context;
-
-        if (initRegistered) {
-            Gson gson = new Gson();
-            SharedPreferences sharedPreferences = context.getSharedPreferences("saved_faces", Context.MODE_PRIVATE);
-            HashMap<String, String> jsonMap = (HashMap<String, String>) sharedPreferences.getAll();
-            for (String s : jsonMap.keySet()) {
-                String json = jsonMap.get(s);
-                Recognition rec = gson.fromJson(json, Recognition.class);
-                d.registered.put(s, rec);
-            }
-        }
 
         String actualFilename = labelFilename.split("file:///android_asset/")[1];
         InputStream labelsInput = assetManager.open(actualFilename);

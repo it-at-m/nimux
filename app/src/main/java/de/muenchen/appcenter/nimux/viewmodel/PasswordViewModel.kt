@@ -7,12 +7,12 @@ import com.google.firebase.firestore.CollectionReference
 import com.google.firebase.firestore.DocumentReference
 import com.google.firebase.firestore.Source
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.internal.Provider
+import de.muenchen.appcenter.nimux.hilt.TenantReferenceProvider
 import javax.inject.Inject
 
 @HiltViewModel
 class PasswordViewModel @Inject constructor(
-    private val tenantRefProvider: Provider<DocumentReference>
+    private val tenantRefProvider: TenantReferenceProvider
 ) : ViewModel() {
 
 
