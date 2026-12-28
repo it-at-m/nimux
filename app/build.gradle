@@ -108,7 +108,7 @@ dependencies {
     //Jetpack room, used for paypal invoices that have been sent
     implementation "androidx.room:room-runtime:2.8.4"
     implementation "androidx.room:room-ktx:2.8.4"
-    ksp "androidx.room:room-compiler:2.8.4"
+    ksp "androidx.room:room-compiler:2.8.5"
 
     // worker implementation to check paypal invoices in background
     implementation "androidx.work:work-runtime-ktx:2.11.2"
